@@ -54,6 +54,9 @@ Toujours tester localement (panier + checkout) avant de commit/push.
   (script `SOLDOUT_AT` en tête de index, collection, product, tote, terms, privacy).
   soldout.html = header vide + logo + "Be updated for next drop" + email + texte de consentement + lien Privacy Policy.
   Pour rouvrir le site au prochain drop : retirer/modifier le bloc `SOLDOUT_AT` dans les 6 pages.
+  ⚠️ Pendant le sold out, MUGSHOT BAG et DRAMA TONGS sont en statut **Brouillon** dans Shopify
+  (depuis le 30/11/2026, après une commande passée via l'appli Shop). Au prochain drop, les remettre
+  en **Actif** en même temps que la réouverture du site, sinon le panier renvoie « l'article n'existe pas ».
 - **Inscription newsletter → Shopify** : soldout.html POST `/api/subscribe` → `netlify/functions/subscribe.mjs`
   (Admin API, côté serveur) : recherche par e-mail (`customerByIdentifier`), crée ou met à jour le client,
   `emailMarketingConsent` = SUBSCRIBED / SINGLE_OPT_IN, tag `newsletter-next-drop`,
