@@ -4,6 +4,10 @@
 Site e-commerce mode avant-garde — **EN LIGNE et connecté à Shopify** (vraies commandes, vrai stock).
 Site en ligne: https://prayforme2002.com/
 Hébergement: Netlify — déploiement AUTOMATIQUE à chaque push sur `main` (push = mise en prod immédiate)
+Migration en cours vers Cloudflare Pages (projet `pfm`, https://pfm-8td.pages.dev, déploiement auto sur `main`) :
+fonction `functions/api/subscribe.js`, blocage des fichiers internes dans `functions/_middleware.js` + `_routes.json`,
+secrets `SHOPIFY_CLIENT_ID` / `SHOPIFY_CLIENT_SECRET` dans pfm > Settings > Variables and secrets.
+Après bascule DNS du domaine : supprimer `netlify/` et `_redirects`, puis le site Netlify.
 Repo GitHub: colinppro20-ctrl/PFM — https://github.com/colinppro20-ctrl/PFM (branche `main`)
 Stack: vanilla HTML/CSS/JS — UN seul fichier par page, aucun framework, aucun build.
 
