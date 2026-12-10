@@ -170,13 +170,13 @@
         <img class="logo" src="logos/logotypeeverlast.jpeg" alt="PRAY FOR ME" />
         <p class="msg">Be updated for next drop</p>
 
-        <!-- Inscription → netlify/functions/subscribe.mjs → client Shopify abonné au marketing e-mail -->
+        <!-- Inscription → functions/api/subscribe.js → client Shopify abonné au marketing e-mail -->
         <form class="notify" id="notify" novalidate>
             <p class="hidden"><label>Leave empty <input name="website" tabindex="-1" autocomplete="off" /></label></p>
             <input type="email" name="email" placeholder="Email" required autocomplete="email" aria-label="Email" />
             <button type="submit">OK</button>
         </form>
-        <!-- ⚠️ Texte identique à CONSENT_TEXT dans netlify/functions/subscribe.mjs -->
+        <!-- ⚠️ Texte identique à CONSENT_TEXT dans functions/api/subscribe.js -->
         <p class="consent" id="consent">
             Sign up to receive new releases and upcoming drops from Pray For Me by email. You can unsubscribe at any time.
             <a href="privacy-policy.html">Privacy Policy</a>

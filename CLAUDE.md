@@ -3,11 +3,11 @@
 ## Projet
 Site e-commerce mode avant-garde — **EN LIGNE et connecté à Shopify** (vraies commandes, vrai stock).
 Site en ligne: https://prayforme2002.com/
-Hébergement: Netlify — déploiement AUTOMATIQUE à chaque push sur `main` (push = mise en prod immédiate)
-Migration en cours vers Cloudflare Pages (projet `pfm`, https://pfm-8td.pages.dev, déploiement auto sur `main`) :
-fonction `functions/api/subscribe.js`, blocage des fichiers internes dans `functions/_middleware.js` + `_routes.json`,
-secrets `SHOPIFY_CLIENT_ID` / `SHOPIFY_CLIENT_SECRET` dans pfm > Settings > Variables and secrets.
-Après bascule DNS du domaine : supprimer `netlify/` et `_redirects`, puis le site Netlify.
+Hébergement: Cloudflare Pages (projet `pfm`, compte Cloudflare perso, https://pfm-8td.pages.dev) —
+déploiement AUTOMATIQUE à chaque push sur `main` (push = mise en prod immédiate). Une autre branche poussée
+= URL de preview `<branche>.pfm-8td.pages.dev` (sans toucher la prod).
+DNS: domaine enregistré chez IONOS, serveurs de noms Cloudflare (chance/liv.ns.cloudflare.com) → DNS géré dans
+Cloudflare (MX/SPF/DMARC IONOS conservés tels quels). Netlify n'est plus utilisé.
 Repo GitHub: colinppro20-ctrl/PFM — https://github.com/colinppro20-ctrl/PFM (branche `main`)
 Stack: vanilla HTML/CSS/JS — UN seul fichier par page, aucun framework, aucun build.
 
@@ -61,14 +61,16 @@ Toujours tester localement (panier + checkout) avant de commit/push.
   ⚠️ Pendant le sold out, MUGSHOT BAG et DRAMA TONGS sont en statut **Brouillon** dans Shopify
   (depuis le 30/11/2026, après une commande passée via l'appli Shop). Au prochain drop, les remettre
   en **Actif** en même temps que la réouverture du site, sinon le panier renvoie « l'article n'existe pas ».
-- **Inscription newsletter → Shopify** : soldout.html POST `/api/subscribe` → `netlify/functions/subscribe.mjs`
+- **Inscription newsletter → Shopify** : soldout.html POST `/api/subscribe` → `functions/api/subscribe.js` (Pages Function)
   (Admin API, côté serveur) : recherche par e-mail (`customerByIdentifier`), crée ou met à jour le client,
   `emailMarketingConsent` = SUBSCRIBED / SINGLE_OPT_IN, tag `newsletter-next-drop`,
   trace en metafield `pfm.newsletter_consent` {date, source, text}.
-  Identifiants dans les variables d'env Netlify : `SHOPIFY_ADMIN_TOKEN` ou `SHOPIFY_CLIENT_ID` + `SHOPIFY_CLIENT_SECRET`
+  Identifiants en secrets Cloudflare (pfm > Settings > Variables and secrets, redéployer après modif) : `SHOPIFY_ADMIN_TOKEN` ou `SHOPIFY_CLIENT_ID` + `SHOPIFY_CLIENT_SECRET`
   (scopes read_customers, write_customers). Le texte de consentement existe en 2 endroits
   (soldout.html + `CONSENT_TEXT` dans la fonction) : les garder identiques.
-  Le message de succès ne s'affiche que si Shopify a confirmé ; logs d'erreur dans Netlify > Logs > Functions.
+  Le message de succès ne s'affiche que si Shopify a confirmé ; logs d'erreur dans Cloudflare > pfm > Deployments > (déploiement) > Functions / Real-time logs.
+  Fichiers internes (CLAUDE.md, .gitignore, _routes.json, functions/) bloqués en 404 par `functions/_middleware.js`
+  ; `_routes.json` limite l'exécution des fonctions à ces chemins + `/api/*` (quota gratuit).
   Lien Privacy Policy → `privacy-policy.html` (page du site, pas la page Shopify au thème Horizon).
   Si on ajoute un prestataire ou une nouvelle collecte (ex. analytics), mettre à jour privacy-policy.html.
 - **Timer de drop** (product.html, tote.html): bouton "Add to Cart" caché jusqu'au

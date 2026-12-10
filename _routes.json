@@ -1,5 +1,5 @@
 {
     "version": 1,
-    "include": ["/api/*", "/CLAUDE.md", "/claude.md", "/Claude.md", "/.gitignore", "/_redirects", "/_routes.json", "/netlify/*", "/functions/*"],
+    "include": ["/api/*", "/CLAUDE.md", "/claude.md", "/Claude.md", "/.gitignore", "/_routes.json", "/functions/*"],
     "exclude": []
 }

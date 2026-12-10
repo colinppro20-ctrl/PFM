@@ -1,7 +1,7 @@
-// Fichiers internes du repo : jamais servis publiquement (équivalent des règles 404 de _redirects sur Netlify).
+// Fichiers internes du repo : jamais servis publiquement (CLAUDE.md, config, code des fonctions).
 // Ne s'exécute que sur les chemins listés dans _routes.json (pas sur chaque page/image → quota gratuit préservé).
-const BLOCKED = [/^\/claude\.md$/i, /^\/\.gitignore$/i, /^\/_redirects$/i, /^\/_routes\.json$/i,
-    /^\/netlify(\/|$)/i, /^\/functions(\/|$)/i];
+const BLOCKED = [/^\/claude\.md$/i, /^\/\.gitignore$/i, /^\/_routes\.json$/i,
+    /^\/functions(\/|$)/i];
 
 export async function onRequest({ request, next }) {
     const path = new URL(request.url).pathname;
