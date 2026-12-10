@@ -1,0 +1,1279 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="utf-8" />
+    <meta name="robots" content="noindex, nofollow" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>PRAY FOR ME — SHOP</title>
+    <link rel="icon" type="image/x-icon" href="logos/favicon.ico" />
+    <link rel="icon" type="image/png" sizes="32x32" href="logos/favicon-32.png" />
+    <link rel="apple-touch-icon" sizes="180x180" href="logos/favicon-180.png" />
+    <style>
+        *,
+        *::before,
+        *::after {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        html,
+        body {
+            background: #ffffff;
+            color: #000000;
+            font-family: Arial, Helvetica, sans-serif;
+            font-weight: 700;
+            -webkit-font-smoothing: antialiased;
+        }
+
+        body {
+            padding-bottom: 60px;
+        }
+
+        a {
+            color: inherit;
+            text-decoration: none;
+        }
+
+        .logo-bar {
+            position: relative;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 20px;
+            background: #fff;
+        }
+
+        .logo {
+            width: 120px;
+            height: auto;
+            display: block;
+            mix-blend-mode: multiply;
+        }
+
+        .nav-strip {
+            border-top: 1px solid #000;
+            border-bottom: 1px solid #000;
+            padding: 10px 0;
+            background: #fff;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            gap: 1.5em;
+        }
+
+        .nav-strip a {
+            font-size: 13px;
+            text-transform: uppercase;
+            letter-spacing: 0.2em;
+            font-weight: 700;
+            transition: opacity 0.2s ease;
+        }
+
+        .nav-strip a:hover {
+            opacity: 0.5;
+        }
+
+        .nav-strip .sep {
+            font-size: 11px;
+            font-weight: 700;
+            opacity: 0.6;
+        }
+
+        .grid {
+            background: #000;
+            border: 1px solid #000;
+            border-top: none;
+            display: inline-grid;
+            grid-template-columns: repeat(2, 440px);
+            gap: 1px;
+            margin: 0;
+        }
+
+        .card {
+            background: #fff;
+            position: relative;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .card-media {
+            position: relative;
+            aspect-ratio: 1 / 1;
+            overflow: hidden;
+            background: #f4f4f4;
+        }
+
+        .card-media img {
+            position: absolute;
+            inset: 0;
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            display: block;
+            transition: opacity 0.4s ease;
+        }
+
+        .card-media .worn {
+            opacity: 0;
+        }
+
+        .card:hover .worn {
+            opacity: 1;
+        }
+
+        .card:hover .flat {
+            opacity: 0;
+        }
+
+        .card-meta {
+            display: flex;
+            justify-content: space-between;
+            align-items: baseline;
+            padding: 8px;
+            font-size: 11px;
+            text-transform: uppercase;
+            letter-spacing: 0.15em;
+            font-weight: 700;
+        }
+
+        .radio {
+            position: fixed;
+            bottom: 64px;
+            left: 20px;
+            z-index: 20;
+            display: flex;
+            align-items: center;
+            color: #000000;
+        }
+
+        .radio-toggle {
+            background: none;
+            border: none;
+            padding: 0;
+            cursor: pointer;
+            color: #000000;
+            display: inline-flex;
+            transition: opacity 0.2s ease;
+        }
+
+        .radio-toggle:hover {
+            opacity: 0.6;
+        }
+
+        .radio-toggle svg {
+            display: block;
+            width: 18px;
+            height: 18px;
+        }
+
+        .radio-toggle .icon-pause {
+            display: none;
+        }
+
+        .radio.playing .icon-play {
+            display: none;
+        }
+
+        .radio.playing .icon-pause {
+            display: block;
+        }
+
+        footer {
+            position: fixed;
+            bottom: 0;
+            left: 0;
+            right: 0;
+            padding: 20px;
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-end;
+            font-size: 10px;
+            text-transform: uppercase;
+            letter-spacing: 0.15em;
+            font-weight: 700;
+            background: #fff;
+            z-index: 10;
+        }
+
+        .menu-btn {
+            position: fixed;
+            top: 20px;
+            left: 20px;
+            z-index: 20;
+            background: none;
+            border: none;
+            padding: 0;
+            cursor: pointer;
+            color: #000000;
+            transition: opacity 0.2s ease;
+        }
+
+        .menu-btn:hover {
+            opacity: 0.6;
+        }
+
+        .menu-btn svg {
+            display: block;
+            width: 26px;
+            height: 26px;
+        }
+
+        .overlay {
+            position: fixed;
+            inset: 0;
+            z-index: 100;
+            background: #000000;
+            color: #ffffff;
+            display: flex;
+            flex-direction: column;
+            opacity: 0;
+            visibility: hidden;
+            transform: translateY(-12px);
+            transition: opacity 0.35s ease, transform 0.35s ease, visibility 0s linear 0.35s;
+        }
+
+        .overlay.open {
+            opacity: 1;
+            visibility: visible;
+            transform: translateY(0);
+            transition: opacity 0.35s ease, transform 0.35s ease;
+        }
+
+        .overlay-close {
+            position: absolute;
+            top: 20px;
+            left: 20px;
+            background: none;
+            border: none;
+            padding: 0;
+            cursor: pointer;
+            color: #ffffff;
+            transition: opacity 0.2s ease;
+        }
+
+        .overlay-close:hover {
+            opacity: 0.6;
+        }
+
+        .overlay-close svg {
+            display: block;
+            width: 26px;
+            height: 26px;
+        }
+
+        .overlay-inner {
+            flex: 1;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            gap: 28px;
+            padding: 20px;
+        }
+
+        .overlay-logo {
+            width: 160px;
+            height: auto;
+            display: block;
+            filter: invert(1);
+        }
+
+        .overlay-clock {
+            font-family: 'Courier New', Courier, monospace;
+            font-size: 11px;
+            letter-spacing: 0.2em;
+            text-transform: uppercase;
+            color: #ffffff;
+        }
+
+        .overlay-nav {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 0.3em;
+        }
+
+        .overlay-nav a {
+            color: #ffffff;
+            text-transform: uppercase;
+            font-weight: 700;
+            font-size: 2rem;
+            line-height: 1.5;
+            letter-spacing: 0.08em;
+            transition: opacity 0.2s ease;
+        }
+
+        .overlay-nav a:hover {
+            opacity: 0.6;
+        }
+
+        .overlay-social {
+            display: flex;
+            align-items: center;
+            gap: 22px;
+        }
+
+        .overlay-ig,
+        .overlay-mail {
+            color: #ffffff;
+            display: inline-flex;
+            transition: opacity 0.2s ease;
+        }
+
+        .overlay-ig:hover,
+        .overlay-mail:hover {
+            opacity: 0.6;
+        }
+
+        .overlay-ig svg,
+        .overlay-mail svg {
+            display: block;
+            width: 26px;
+            height: 26px;
+        }
+
+        .overlay-bottom {
+            position: relative;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 12px;
+            padding: 20px;
+            font-size: 10px;
+            text-transform: uppercase;
+            letter-spacing: 0.15em;
+            font-weight: 700;
+            color: #ffffff;
+        }
+
+        .overlay-bottom span {
+            position: absolute;
+            left: 50%;
+            top: 50%;
+            transform: translate(-50%, -50%);
+            white-space: nowrap;
+        }
+
+        .overlay-bottom a {
+            color: #ffffff;
+            transition: opacity 0.2s ease;
+        }
+
+        .overlay-bottom a:hover {
+            opacity: 0.6;
+        }
+
+        /* ===================== PANIER PFM ===================== */
+        .cart-btn {
+            position: absolute;
+            right: 20px;
+            top: 50%;
+            transform: translateY(-50%);
+            background: none;
+            border: none;
+            cursor: pointer;
+            font-family: Arial, Helvetica, sans-serif;
+            font-weight: 700;
+            font-size: 11px;
+            text-transform: uppercase;
+            letter-spacing: 0.2em;
+            color: #000;
+            padding: 6px 4px;
+            transition: opacity 0.2s ease;
+        }
+
+        .cart-btn:hover {
+            opacity: 0.5;
+        }
+
+        .cart-overlay {
+            position: fixed;
+            inset: 0;
+            background: rgba(0, 0, 0, 0.35);
+            opacity: 0;
+            visibility: hidden;
+            transition: opacity 0.25s ease, visibility 0.25s ease;
+            z-index: 40;
+        }
+
+        .cart-overlay.open {
+            opacity: 1;
+            visibility: visible;
+        }
+
+        .cart-drawer {
+            position: fixed;
+            top: 0;
+            right: 0;
+            height: 100%;
+            width: 380px;
+            max-width: 90vw;
+            background: #fff;
+            border-left: 1px solid #000;
+            transform: translateX(100%);
+            transition: transform 0.28s ease;
+            z-index: 50;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .cart-drawer.open {
+            transform: translateX(0);
+        }
+
+        .cart-head {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 22px 24px;
+            border-bottom: 1px solid #000;
+        }
+
+        .cart-title {
+            font-size: 12px;
+            text-transform: uppercase;
+            letter-spacing: 0.2em;
+            font-weight: 700;
+        }
+
+        .cart-close {
+            background: none;
+            border: none;
+            cursor: pointer;
+            font-family: Arial, Helvetica, sans-serif;
+            font-weight: 700;
+            font-size: 16px;
+            line-height: 1;
+            color: #000;
+            padding: 0;
+            transition: opacity 0.2s ease;
+        }
+
+        .cart-close:hover {
+            opacity: 0.5;
+        }
+
+        .cart-items {
+            flex: 1;
+            overflow-y: auto;
+            padding: 0 24px;
+        }
+
+        .cart-empty {
+            padding: 40px 0;
+            font-size: 11px;
+            text-transform: uppercase;
+            letter-spacing: 0.2em;
+            font-weight: 700;
+            text-align: center;
+            opacity: 0.5;
+        }
+
+        .cart-line {
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-start;
+            gap: 14px;
+            padding: 20px 0;
+            border-bottom: 1px solid #000;
+        }
+
+        .cart-line-main {
+            display: flex;
+            flex-direction: column;
+            gap: 6px;
+        }
+
+        .cart-line-name {
+            font-size: 12px;
+            text-transform: uppercase;
+            letter-spacing: 0.1em;
+            font-weight: 700;
+        }
+
+        .cart-line-meta {
+            font-size: 10px;
+            text-transform: uppercase;
+            letter-spacing: 0.15em;
+            font-weight: 700;
+            opacity: 0.6;
+        }
+
+        .cart-qty {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            margin-top: 4px;
+        }
+
+        .cart-qty button {
+            width: 22px;
+            height: 22px;
+            border: 1px solid #000;
+            border-radius: 0;
+            background: #fff;
+            color: #000;
+            font-family: Arial, Helvetica, sans-serif;
+            font-weight: 700;
+            font-size: 12px;
+            line-height: 1;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 0;
+        }
+
+        .cart-qty button:hover {
+            background: #000;
+            color: #fff;
+        }
+
+        .cart-qty span {
+            font-size: 11px;
+            font-weight: 700;
+            min-width: 14px;
+            text-align: center;
+        }
+
+        .cart-line-right {
+            display: flex;
+            flex-direction: column;
+            align-items: flex-end;
+            gap: 10px;
+        }
+
+        .cart-line-price {
+            font-size: 12px;
+            font-weight: 700;
+            letter-spacing: 0.05em;
+        }
+
+        .cart-remove {
+            background: none;
+            border: none;
+            cursor: pointer;
+            font-family: Arial, Helvetica, sans-serif;
+            font-weight: 700;
+            font-size: 9px;
+            text-transform: uppercase;
+            letter-spacing: 0.15em;
+            text-decoration: underline;
+            color: #000;
+            padding: 0;
+            transition: opacity 0.2s ease;
+        }
+
+        .cart-remove:hover {
+            opacity: 0.5;
+        }
+
+        .cart-foot {
+            border-top: 1px solid #000;
+            padding: 22px 24px;
+        }
+
+        .cart-subtotal {
+            display: flex;
+            justify-content: space-between;
+            align-items: baseline;
+            margin-bottom: 16px;
+        }
+
+        .cart-subtotal-label {
+            font-size: 11px;
+            text-transform: uppercase;
+            letter-spacing: 0.2em;
+            font-weight: 700;
+        }
+
+        .cart-subtotal-value {
+            font-size: 13px;
+            font-weight: 700;
+            letter-spacing: 0.05em;
+        }
+
+        .cart-checkout {
+            width: 100%;
+            background: #000;
+            color: #fff;
+            border: 1px solid #000;
+            border-radius: 0;
+            padding: 16px;
+            font-family: Arial, Helvetica, sans-serif;
+            font-weight: 700;
+            text-transform: uppercase;
+            font-size: 13px;
+            letter-spacing: 0.2em;
+            cursor: pointer;
+        }
+
+        .cart-checkout:hover {
+            background: #fff;
+            color: #000;
+        }
+
+        .cart-checkout:disabled {
+            cursor: default;
+        }
+
+        @media (max-width: 720px) {
+            .cart-btn {
+                right: 16px;
+                font-size: 10px;
+            }
+        }
+
+        @media (max-width: 720px) {
+            .grid {
+                display: grid;
+                grid-template-columns: repeat(2, 1fr);
+                margin: 0;
+            }
+
+            .nav-strip {
+                gap: 0.6em;
+            }
+
+            .nav-strip a {
+                font-size: 9px;
+                letter-spacing: 0.15em;
+            }
+        }
+
+        @media (max-width: 720px) {
+            .overlay-bottom {
+                flex-direction: column;
+                align-items: center;
+                gap: 1em;
+                text-align: center;
+            }
+
+            .overlay-bottom span {
+                position: static;
+                transform: none;
+                left: auto;
+                top: auto;
+                order: 3;
+                white-space: normal;
+                max-width: calc(100vw - 40px);
+                text-align: center;
+            }
+        }
+    
+        .pv-banner { position: fixed; top: 0; left: 50%; transform: translateX(-50%); z-index: 9999;
+            background: #ff0000; color: #fff; font: 700 10px/1 Arial, sans-serif; letter-spacing: 0.2em;
+            text-transform: uppercase; padding: 6px 12px; }
+        .pv-switch { position: fixed; top: 22px; left: 50%; transform: translateX(-50%); z-index: 9999;
+            display: flex; gap: 0; font: 700 10px/1 Arial, sans-serif; letter-spacing: 0.15em; text-transform: uppercase; }
+        .pv-switch a { background: #fff; color: #000; border: 1px solid #000; padding: 6px 10px; margin-left: -1px; }
+        .pv-switch a.on { background: #000; color: #fff; }
+
+        /* ===== COMMENTAIRES (aperçu) ===== */
+        .comments { width: 881px; max-width: 100%; border: 1px solid #000; border-top: none; padding: 40px 30px 36px; display: grid;
+            grid-template-columns: 1fr 1fr; gap: 60px; }
+        .comments-head { display: flex; justify-content: space-between; align-items: baseline; margin-bottom: 24px; }
+        .comments-title { font-size: 11px; text-transform: uppercase; letter-spacing: 0.2em; }
+        .comments-count { font: 400 11px/1 'Courier New', monospace; letter-spacing: 0.15em; }
+        .comment { border-top: 1px solid #000; padding: 18px 0; }
+        .comment:last-child { border-bottom: 1px solid #000; }
+        .comment-meta { display: flex; justify-content: space-between; font: 400 10px/1 'Courier New', monospace;
+            letter-spacing: 0.15em; text-transform: uppercase; margin-bottom: 10px; }
+        .comment-name { font-family: Arial, sans-serif; font-weight: 700; }
+        .comment-text { font-size: 12px; text-transform: uppercase; letter-spacing: 0.05em; line-height: 1.8; font-weight: 400; }
+        .comment-form { display: flex; flex-direction: column; gap: 12px; }
+        .comment-form input, .comment-form textarea { width: 100%; border: 1px solid #000; border-radius: 0; background: #fff;
+            padding: 14px; font: 400 16px/1.4 Arial, sans-serif; text-transform: uppercase; letter-spacing: 0.05em;
+            color: #000; outline: none; -webkit-appearance: none; }
+        .comment-form textarea { min-height: 120px; resize: vertical; }
+        .comment-form input::placeholder, .comment-form textarea::placeholder { color: #000; opacity: 0.4; }
+        .comment-form .hint { font: 400 10px/1.6 'Courier New', monospace; letter-spacing: 0.1em; text-transform: uppercase; }
+        .comment-form .add-to-cart { margin-top: 4px; }
+        .comment-thanks { font: 700 12px/1.8 Arial, sans-serif; text-transform: uppercase; letter-spacing: 0.1em;
+            border: 1px solid #000; padding: 18px; }
+        @media (max-width: 720px) { .comments { width: 100%; grid-template-columns: 1fr; padding: 32px 20px 28px; gap: 36px; } }
+    
+        /* ===== SEND A PRAYER (aperçu) ===== */
+        .pray-word { display: block; margin-top: 14px; text-align: center; font-family: 'Courier New', monospace;
+            font-size: 11px; letter-spacing: 0.3em; text-transform: uppercase; color: #000; cursor: pointer;
+            background: none; border: none; width: 100%; }
+        .pray-word:hover { text-decoration: underline; }
+        .pray-symbol { position: fixed; right: 20px; bottom: 64px; z-index: 20; background: none; border: none;
+            cursor: pointer; color: #000; padding: 4px; }
+        .pray-symbol svg { width: 22px; height: 22px; display: block; }
+        .pray-symbol:hover { opacity: 0.6; }
+        .pray { position: fixed; inset: 0; z-index: 200; background: #fff; color: #000; display: flex;
+            flex-direction: column; align-items: center; justify-content: center; padding: 24px; text-align: center;
+            opacity: 0; visibility: hidden; transition: opacity 0.35s ease, visibility 0s linear 0.35s; }
+        .pray.open { opacity: 1; visibility: visible; transition: opacity 0.35s ease; }
+        .pray-close { position: absolute; top: 20px; right: 20px; background: none; border: none; cursor: pointer;
+            font: 400 28px/1 Arial, sans-serif; color: #000; }
+        .pray-logo { width: 90px; mix-blend-mode: multiply; margin-bottom: 40px; }
+        .pray-kicker { font: 700 10px/1 Arial, sans-serif; letter-spacing: 0.3em; text-transform: uppercase; margin-bottom: 18px; }
+        .pray-title { font: 700 1.6rem/1.2 Arial, sans-serif; letter-spacing: 0.08em; text-transform: uppercase;
+            max-width: 520px; margin-bottom: 36px; }
+        .pray-btn { background: #000; color: #fff; border: 1px solid #000; border-radius: 0; padding: 16px 34px;
+            font: 700 13px/1 Arial, sans-serif; letter-spacing: 0.2em; text-transform: uppercase; cursor: pointer; }
+        .pray-btn:hover { background: #fff; color: #000; }
+        .pray-btn.ghost { background: #fff; color: #000; }
+        .pray-btn.ghost:hover { background: #000; color: #fff; }
+        .pray-wait { font: 400 12px/1 'Courier New', monospace; letter-spacing: 0.3em; text-transform: uppercase; min-height: 1em; }
+        .pray-result { font: 700 1.4rem/1.4 'Courier New', monospace; text-transform: uppercase; letter-spacing: 0.06em;
+            max-width: 560px; min-height: 2.8em; margin-bottom: 14px; }
+        .pray-num { font: 400 10px/1 'Courier New', monospace; letter-spacing: 0.3em; text-transform: uppercase; margin-bottom: 36px; }
+        .pray-step[hidden] { display: none !important; }
+        .pray-step { display: flex; flex-direction: column; align-items: center; }
+        @media (max-width: 720px) { .pray-title { font-size: 1.25rem; } .pray-result { font-size: 1.1rem; } }
+    
+        /* 3 produits (aperçu) */
+        .grid { grid-template-columns: repeat(3, 440px); }
+        .comments { width: 1323px; }
+        @media (max-width: 1340px) { .grid { grid-template-columns: repeat(3, minmax(0, 1fr)); width: 100%; } .comments { width: 100%; } }
+        @media (max-width: 720px) { .grid { grid-template-columns: repeat(2, 1fr); } }
+    </style>
+</head>
+
+<body>
+    <div class="pv-banner">Aperçu local # Collection : commentaires + send a prayer</div><div class="pv-switch"><a data-v="1" href="?v=1">1 # Bandeau</a><a data-v="2" href="?v=2">2 # Menu</a><a data-v="3" href="?v=3">3 # Symbole</a></div>
+    <button class="menu-btn" id="menuBtn" type="button" aria-label="Open menu">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1" stroke-linecap="square">
+            <line x1="2" y1="5" x2="22" y2="5" />
+            <line x1="2" y1="12" x2="22" y2="12" />
+            <line x1="2" y1="19" x2="22" y2="19" />
+        </svg>
+    </button>
+
+    <div class="logo-bar">
+        <a href="index.html" aria-label="Pray For Me">
+            <img src="logos/logotypeeverlast.jpeg" alt="PRAY FOR ME" class="logo" />
+        </a>
+        <button type="button" class="cart-btn" id="cartBtn" aria-label="Open cart">Cart (<span id="cartCount">0</span>)</button>
+    </div>
+    <nav class="nav-strip">
+        <a href="collection.html">Shop</a>
+        <a href="#" data-pray data-variant="1">Pray</a>
+    </nav>
+
+    <section class="grid">
+        <a class="card" href="product.html">
+            <div class="card-media" style="background-color: #ffffff;">
+                <img class="flat" src="images/tongs-verso.jpeg" alt="DRAMA TONGS — sole" loading="lazy" />
+                <img class="worn" src="images/tongs-recto.jpeg" alt="" loading="lazy" />
+            </div>
+            <div class="card-meta">
+                <span>DRAMA TONGS</span>
+                <span>55 EUR</span>
+            </div>
+        </a>
+
+        <a class="card" href="tote.html">
+            <div class="card-media">
+                <img class="flat" src="images/BagwBG4.jpeg" alt="Mugshot Bag" loading="lazy" />
+                <img class="worn" src="images/BagwBG4.jpeg" alt="" loading="lazy" />
+            </div>
+            <div class="card-meta">
+                <span>MUGSHOT BAG</span>
+                <span>35 EUR</span>
+            </div>
+        </a>
+        <a class="card" href="#">
+            <div class="card-media">
+                <img class="flat" src="data:image/svg+xml;utf8,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 400 400'%3E%3Crect width='400' height='400' fill='white'/%3E%3Cg fill='none' stroke='black' stroke-width='3'%3E%3Cpath d='M110 250 C110 150 150 105 200 105 C250 105 290 150 290 250'/%3E%3Crect x='100' y='250' width='200' height='55'/%3E%3Cline x1='130' y1='250' x2='130' y2='305'/%3E%3Cline x1='160' y1='250' x2='160' y2='305'/%3E%3Cline x1='190' y1='250' x2='190' y2='305'/%3E%3Cline x1='220' y1='250' x2='220' y2='305'/%3E%3Cline x1='250' y1='250' x2='250' y2='305'/%3E%3Cline x1='280' y1='250' x2='280' y2='305'/%3E%3Ccircle cx='200' cy='92' r='14'/%3E%3C/g%3E%3Ctext x='200' y='350' font-family='Courier New' font-size='13' text-anchor='middle' letter-spacing='3'%3EIMAGE A VENIR%3C/text%3E%3C/svg%3E" alt="PFM BEANIE" />
+                <img class="worn" src="data:image/svg+xml;utf8,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 400 400'%3E%3Crect width='400' height='400' fill='white'/%3E%3Cg fill='none' stroke='black' stroke-width='3'%3E%3Cpath d='M110 250 C110 150 150 105 200 105 C250 105 290 150 290 250'/%3E%3Crect x='100' y='250' width='200' height='55'/%3E%3Cline x1='130' y1='250' x2='130' y2='305'/%3E%3Cline x1='160' y1='250' x2='160' y2='305'/%3E%3Cline x1='190' y1='250' x2='190' y2='305'/%3E%3Cline x1='220' y1='250' x2='220' y2='305'/%3E%3Cline x1='250' y1='250' x2='250' y2='305'/%3E%3Cline x1='280' y1='250' x2='280' y2='305'/%3E%3Ccircle cx='200' cy='92' r='14'/%3E%3C/g%3E%3Ctext x='200' y='350' font-family='Courier New' font-size='13' text-anchor='middle' letter-spacing='3'%3EIMAGE A VENIR%3C/text%3E%3C/svg%3E" alt="" />
+            </div>
+            <div class="card-meta">
+                <span>PFM BEANIE</span>
+                <span>XX EUR</span>
+            </div>
+        </a>
+    </section>
+
+    <section class="comments" id="comments">
+        <div>
+            <div class="comments-head">
+                <span class="comments-title">Comments</span>
+                <span class="comments-count">(3)</span>
+            </div>
+            <div class="comment">
+                <div class="comment-meta"><span class="comment-name">LOU</span><span>02/11/2026</span></div>
+                <div class="comment-text">The Mugshot Bag goes with everything. Waiting for the next drop.</div>
+            </div>
+            <div class="comment">
+                <div class="comment-meta"><span class="comment-name">MAX.B</span><span>28/10/2026</span></div>
+                <div class="comment-text">Took my usual size (42), fits perfectly. Everyone asks where they are from.</div>
+            </div>
+            <div class="comment">
+                <div class="comment-meta"><span class="comment-name">ANONYMOUS</span><span>25/10/2026</span></div>
+                <div class="comment-text">Pray for me. Literally.</div>
+            </div>
+        </div>
+        <div>
+            <div class="comments-head"><span class="comments-title">Leave a comment</span></div>
+            <form class="comment-form" id="commentForm">
+                <input type="text" name="name" maxlength="30" placeholder="Name (optional)" />
+                <textarea name="text" maxlength="500" required placeholder="Your comment"></textarea>
+                <div class="hint">Comments are reviewed before they appear. Do not share personal information.</div>
+                <button type="submit" class="add-to-cart">Post comment</button>
+            </form>
+        </div>
+    </section>
+    <script>
+        document.getElementById('commentForm').addEventListener('submit', function (e) {
+            e.preventDefault();
+            this.outerHTML = '<div class="comment-thanks">Thank you. Your comment will appear after review.</div>';
+        });
+    </script>
+
+    <button type="button" class="pray-symbol" data-pray data-variant="3" aria-label="Send a prayer"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.2" stroke-linecap="square"><line x1="12" y1="2" x2="12" y2="22"/><line x1="5" y1="8" x2="19" y2="8"/></svg></button>
+    <footer>
+        <span>© Pray For Me 2002</span>
+        <span>Paris</span>
+    </footer>
+
+    <div class="overlay" id="overlay" aria-hidden="true">
+        <button class="overlay-close" id="overlayClose" type="button" aria-label="Close menu">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="square">
+                <line x1="5" y1="5" x2="19" y2="19" />
+                <line x1="19" y1="5" x2="5" y2="19" />
+            </svg>
+        </button>
+
+        <div class="overlay-inner">
+            <img class="overlay-logo" src="logos/logotypeeverlast-removebg-preview.png" alt="PRAY FOR ME" />
+            <div class="overlay-clock" id="overlayClock"></div>
+            <nav class="overlay-nav">
+                <a href="collection.html">shop</a>
+                <a href="#" data-pray data-variant="2">pray</a>
+            </nav>
+            <div class="overlay-social">
+                <a class="overlay-ig" href="https://instagram.com/prayforme2002" target="_blank" rel="noopener"
+                    aria-label="Instagram">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="square"
+                        stroke-linejoin="miter">
+                        <rect x="3" y="3" width="18" height="18" />
+                        <circle cx="12" cy="12" r="4" />
+                        <circle cx="17.5" cy="6.5" r="1.2" fill="currentColor" stroke="none" />
+                    </svg>
+                </a>
+                <a class="overlay-mail" href="mailto:prayforme.2K2@gmail.com" aria-label="Email">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="square"
+                        stroke-linejoin="miter">
+                        <rect x="3" y="5" width="18" height="14" />
+                        <path d="M3 6l9 7 9-7" />
+                    </svg>
+                </a>
+            </div>
+        </div>
+
+        <div class="overlay-bottom">
+            <a href="terms.html">Terms</a>
+            <span>© Pray For Me 2002 # All Rights Reserved</span>
+            <a href="privacy.html">Shipping Policy</a>
+        </div>
+    </div>
+
+    <script>
+        const overlay = document.getElementById('overlay');
+        const menuBtn = document.getElementById('menuBtn');
+        const overlayClose = document.getElementById('overlayClose');
+        const overlayClock = document.getElementById('overlayClock');
+
+        function updateClock() {
+            const parts = new Intl.DateTimeFormat('en-GB', {
+                timeZone: 'Europe/Paris',
+                day: '2-digit', month: '2-digit', year: 'numeric',
+                hour: '2-digit', minute: '2-digit', hour12: true
+            }).formatToParts(new Date());
+            const p = {};
+            parts.forEach((x) => { p[x.type] = x.value; });
+            overlayClock.textContent =
+                p.day + '/' + p.month + '/' + p.year + ' ' +
+                p.hour + ':' + p.minute + ' ' +
+                (p.dayPeriod || '').toLowerCase() + ' PAR';
+        }
+
+        function openMenu() {
+            overlay.classList.add('open');
+            overlay.setAttribute('aria-hidden', 'false');
+            document.body.style.overflow = 'hidden';
+            updateClock();
+        }
+
+        function closeMenu() {
+            overlay.classList.remove('open');
+            overlay.setAttribute('aria-hidden', 'true');
+            document.body.style.overflow = '';
+        }
+
+        menuBtn.addEventListener('click', openMenu);
+        overlayClose.addEventListener('click', closeMenu);
+        document.addEventListener('keydown', (e) => {
+            if (e.key === 'Escape') closeMenu();
+        });
+
+        updateClock();
+        setInterval(updateClock, 60000);
+    </script>
+    <div class="radio" id="radio">
+        <button class="radio-toggle" id="radioToggle" type="button" aria-label="Play PFM Radio" aria-pressed="false">
+            <svg class="icon-play" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1"
+                stroke-linecap="square" stroke-linejoin="miter">
+                <path d="M6 4 L20 12 L6 20 Z" />
+            </svg>
+            <svg class="icon-pause" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1"
+                stroke-linecap="square" stroke-linejoin="miter">
+                <rect x="7" y="5" width="3" height="14" />
+                <rect x="14" y="5" width="3" height="14" />
+            </svg>
+        </button>
+    </div>
+    <audio id="bgMusic" src="audios/track.mp3" loop preload="auto"></audio>
+    <script>
+        (function () {
+            const radio = document.getElementById('radio');
+            const radioToggle = document.getElementById('radioToggle');
+            const bgMusic = document.getElementById('bgMusic');
+            if (!bgMusic) return;
+            bgMusic.volume = 0.4;
+            const MUSIC_STOPPED_KEY = 'pfmMusicStopped';
+
+            radioToggle.addEventListener('click', () => {
+                if (bgMusic.paused) {
+                    sessionStorage.removeItem(MUSIC_STOPPED_KEY);
+                    bgMusic.play().catch(() => { });
+                } else {
+                    sessionStorage.setItem(MUSIC_STOPPED_KEY, '1');
+                    bgMusic.pause();
+                }
+            });
+
+            bgMusic.addEventListener('play', () => {
+                radio.classList.add('playing');
+                radioToggle.setAttribute('aria-pressed', 'true');
+                radioToggle.setAttribute('aria-label', 'Pause PFM Radio');
+            });
+            bgMusic.addEventListener('pause', () => {
+                radio.classList.remove('playing');
+                radioToggle.setAttribute('aria-pressed', 'false');
+                radioToggle.setAttribute('aria-label', 'Play PFM Radio');
+            });
+
+            // Auto-start on first interaction unless the user chose to stop the music
+            if (sessionStorage.getItem(MUSIC_STOPPED_KEY) !== '1') {
+                const autoStartMusic = () => { bgMusic.play().catch(() => { }); };
+                document.addEventListener('click', autoStartMusic, { once: true });
+                document.addEventListener('touchstart', autoStartMusic, { once: true });
+            }
+        })();
+    </script>
+
+    <!-- ===================== PANIER PFM ===================== -->
+    <div class="cart-overlay" id="cartOverlay"></div>
+    <aside class="cart-drawer" id="cartDrawer" aria-hidden="true">
+        <div class="cart-head">
+            <span class="cart-title">Cart</span>
+            <button type="button" class="cart-close" id="cartClose" aria-label="Close cart">&#215;</button>
+        </div>
+        <div class="cart-items" id="cartItems">
+            <div class="cart-empty">Your cart is empty</div>
+        </div>
+        <div class="cart-foot">
+            <div class="cart-subtotal">
+                <span class="cart-subtotal-label">Subtotal</span>
+                <span class="cart-subtotal-value" id="cartSubtotal">0 EUR</span>
+            </div>
+            <button type="button" class="cart-checkout" id="cartCheckout">Checkout</button>
+        </div>
+    </aside>
+
+    <!-- ===================== LOGIQUE PANIER SHOPIFY (partagée) ===================== -->
+    <script>
+        (function () {
+            const SHOPIFY_DOMAIN = '0irdnx-yq.myshopify.com';
+            const STOREFRONT_TOKEN = '7497907b3475178b17ff30e8ec9e122c';
+            const API = 'https://' + SHOPIFY_DOMAIN + '/api/2024-07/graphql.json';
+            const CART_KEY = 'pfmCartId';
+
+            // --- helpers API ---
+            async function gql(query, variables) {
+                const res = await fetch(API, {
+                    method: 'POST',
+                    headers: {
+                        'Content-Type': 'application/json',
+                        'X-Shopify-Storefront-Access-Token': STOREFRONT_TOKEN
+                    },
+                    body: JSON.stringify({ query, variables })
+                });
+                const data = await res.json();
+                if (data.errors && data.errors.length) throw new Error(data.errors[0].message);
+                return data.data;
+            }
+
+            const CART_FIELDS = `
+                id
+                checkoutUrl
+                cost { subtotalAmount { amount currencyCode } }
+                lines(first: 50) {
+                    edges { node {
+                        id
+                        quantity
+                        merchandise { ... on ProductVariant {
+                            id
+                            title
+                            product { title }
+                            price { amount currencyCode }
+                        } }
+                    } }
+                }`;
+
+            async function cartCreate(variantId, qty) {
+                const q = `mutation($input: CartInput!){ cartCreate(input:$input){ cart{ ${CART_FIELDS} } userErrors{ message } } }`;
+                const d = await gql(q, { input: { lines: [{ merchandiseId: variantId, quantity: qty }] } });
+                if (d.cartCreate.userErrors.length) throw new Error(d.cartCreate.userErrors[0].message);
+                return d.cartCreate.cart;
+            }
+            async function cartGet(id) {
+                const q = `query($id: ID!){ cart(id:$id){ ${CART_FIELDS} } }`;
+                const d = await gql(q, { id });
+                return d.cart; // null si le panier a expiré
+            }
+            async function cartLinesAdd(id, variantId, qty) {
+                const q = `mutation($cartId: ID!, $lines: [CartLineInput!]!){ cartLinesAdd(cartId:$cartId, lines:$lines){ cart{ ${CART_FIELDS} } userErrors{ message } } }`;
+                const d = await gql(q, { cartId: id, lines: [{ merchandiseId: variantId, quantity: qty }] });
+                if (d.cartLinesAdd.userErrors.length) throw new Error(d.cartLinesAdd.userErrors[0].message);
+                return d.cartLinesAdd.cart;
+            }
+            async function cartLinesUpdate(id, lineId, qty) {
+                const q = `mutation($cartId: ID!, $lines: [CartLineUpdateInput!]!){ cartLinesUpdate(cartId:$cartId, lines:$lines){ cart{ ${CART_FIELDS} } userErrors{ message } } }`;
+                const d = await gql(q, { cartId: id, lines: [{ id: lineId, quantity: qty }] });
+                if (d.cartLinesUpdate.userErrors.length) throw new Error(d.cartLinesUpdate.userErrors[0].message);
+                return d.cartLinesUpdate.cart;
+            }
+            async function cartLinesRemove(id, lineId) {
+                const q = `mutation($cartId: ID!, $lineIds: [ID!]!){ cartLinesRemove(cartId:$cartId, lineIds:$lineIds){ cart{ ${CART_FIELDS} } userErrors{ message } } }`;
+                const d = await gql(q, { cartId: id, lineIds: [lineId] });
+                if (d.cartLinesRemove.userErrors.length) throw new Error(d.cartLinesRemove.userErrors[0].message);
+                return d.cartLinesRemove.cart;
+            }
+
+            // --- état + rendu ---
+            let cart = null;
+
+            function fmtPrice(amount, currency) {
+                const n = Math.round(parseFloat(amount));
+                return n + ' ' + (currency === 'EUR' ? 'EUR' : currency);
+            }
+
+            const els = {
+                count: document.getElementById('cartCount'),
+                items: document.getElementById('cartItems'),
+                subtotal: document.getElementById('cartSubtotal'),
+                overlay: document.getElementById('cartOverlay'),
+                drawer: document.getElementById('cartDrawer'),
+                checkout: document.getElementById('cartCheckout')
+            };
+
+            function totalQty(c) {
+                if (!c) return 0;
+                return c.lines.edges.reduce((s, e) => s + e.node.quantity, 0);
+            }
+
+            function render() {
+                const count = totalQty(cart);
+                els.count.textContent = count;
+
+                if (!cart || cart.lines.edges.length === 0) {
+                    els.items.innerHTML = '<div class="cart-empty">Your cart is empty</div>';
+                    els.subtotal.textContent = '0 EUR';
+                    els.checkout.disabled = true;
+                    return;
+                }
+                els.checkout.disabled = false;
+
+                els.items.innerHTML = cart.lines.edges.map(function (e) {
+                    const n = e.node;
+                    const m = n.merchandise;
+                    const size = (m.title && m.title !== 'Default Title') ? m.title : 'One Size';
+                    const lineTotal = fmtPrice(parseFloat(m.price.amount) * n.quantity, m.price.currencyCode);
+                    return '' +
+                        '<div class="cart-line" data-line="' + n.id + '">' +
+                            '<div class="cart-line-main">' +
+                                '<span class="cart-line-name">' + m.product.title + '</span>' +
+                                '<span class="cart-line-meta">Size ' + size + '</span>' +
+                                '<div class="cart-qty">' +
+                                    '<button type="button" data-act="dec" aria-label="Decrease">&#8722;</button>' +
+                                    '<span>' + n.quantity + '</span>' +
+                                    '<button type="button" data-act="inc" aria-label="Increase">+</button>' +
+                                '</div>' +
+                            '</div>' +
+                            '<div class="cart-line-right">' +
+                                '<span class="cart-line-price">' + lineTotal + '</span>' +
+                                '<button type="button" class="cart-remove" data-act="remove">Remove</button>' +
+                            '</div>' +
+                        '</div>';
+                }).join('');
+
+                const sub = cart.cost.subtotalAmount;
+                els.subtotal.textContent = fmtPrice(sub.amount, sub.currencyCode);
+            }
+
+            function saveId() {
+                try { if (cart) localStorage.setItem(CART_KEY, cart.id); } catch (e) {}
+            }
+
+            // --- ouverture / fermeture ---
+            function openDrawer() {
+                els.overlay.classList.add('open');
+                els.drawer.classList.add('open');
+                els.drawer.setAttribute('aria-hidden', 'false');
+            }
+            function closeDrawer() {
+                els.overlay.classList.remove('open');
+                els.drawer.classList.remove('open');
+                els.drawer.setAttribute('aria-hidden', 'true');
+            }
+
+            document.getElementById('cartBtn').addEventListener('click', openDrawer);
+            document.getElementById('cartClose').addEventListener('click', closeDrawer);
+            els.overlay.addEventListener('click', closeDrawer);
+            document.addEventListener('keydown', function (e) { if (e.key === 'Escape') closeDrawer(); });
+
+            // --- actions dans les lignes (delegation) ---
+            els.items.addEventListener('click', async function (e) {
+                const btn = e.target.closest('[data-act]');
+                if (!btn || !cart) return;
+                const lineEl = e.target.closest('[data-line]');
+                if (!lineEl) return;
+                const lineId = lineEl.getAttribute('data-line');
+                const act = btn.getAttribute('data-act');
+                const node = cart.lines.edges.find(x => x.node.id === lineId);
+                if (!node) return;
+                const currentQty = node.node.quantity;
+
+                btn.disabled = true;
+                try {
+                    if (act === 'inc') cart = await cartLinesUpdate(cart.id, lineId, currentQty + 1);
+                    else if (act === 'dec') {
+                        if (currentQty <= 1) cart = await cartLinesRemove(cart.id, lineId);
+                        else cart = await cartLinesUpdate(cart.id, lineId, currentQty - 1);
+                    }
+                    else if (act === 'remove') cart = await cartLinesRemove(cart.id, lineId);
+                    saveId();
+                    render();
+                } catch (err) {
+                    console.error('Cart update error:', err);
+                    btn.disabled = false;
+                }
+            });
+
+            // --- checkout ---
+            els.checkout.addEventListener('click', function () {
+                if (cart && cart.checkoutUrl) {
+                    els.checkout.disabled = true;
+                    els.checkout.textContent = '…';
+                    window.location.href = cart.checkoutUrl;
+                }
+            });
+
+            // --- API publique (partagée avec les fiches produit) ---
+            window.PFMCart = {
+                open: openDrawer,
+                add: async function (variantId, qty) {
+                    qty = qty || 1;
+                    try {
+                        if (!cart) {
+                            const saved = (function(){ try { return localStorage.getItem(CART_KEY); } catch(e){ return null; } })();
+                            if (saved) cart = await cartGet(saved);
+                        }
+                        if (cart && cart.id) cart = await cartLinesAdd(cart.id, variantId, qty);
+                        else cart = await cartCreate(variantId, qty);
+                        saveId();
+                        render();
+                        openDrawer();
+                        return true;
+                    } catch (err) {
+                        console.error('Add to cart error:', err);
+                        throw err;
+                    }
+                }
+            };
+
+            // --- init : recharge le panier existant au chargement de la page ---
+            (async function init() {
+                let saved = null;
+                try { saved = localStorage.getItem(CART_KEY); } catch (e) {}
+                if (saved) {
+                    try {
+                        cart = await cartGet(saved);
+                        if (!cart) { try { localStorage.removeItem(CART_KEY); } catch (e) {} }
+                    } catch (e) { cart = null; }
+                }
+                render();
+            })();
+
+            // recharge quand on revient via retour arrière (bfcache)
+            window.addEventListener('pageshow', async function (e) {
+                if (e.persisted) {
+                    let saved = null;
+                    try { saved = localStorage.getItem(CART_KEY); } catch (err) {}
+                    if (saved) { try { cart = await cartGet(saved); } catch (err) {} }
+                    render();
+                }
+            });
+        })();
+    </script>
+
+    <div class="pray" id="pray" aria-hidden="true" role="dialog" aria-label="Send a prayer">
+        <button class="pray-close" id="prayClose" type="button" aria-label="Close">&#215;</button>
+        <img class="pray-logo" src="logos/logotypeeverlast.jpeg" alt="PRAY FOR ME" />
+        <div class="pray-step" id="prayStep1">
+            <div class="pray-kicker">Pray For Me</div>
+            <div class="pray-title">Send prayers to receive luck</div>
+            <button class="pray-btn" id="praySend" type="button">Send your prayer</button>
+        </div>
+        <div class="pray-step" id="prayStep2" hidden>
+            <div class="pray-wait" id="prayWait">Sending</div>
+        </div>
+        <div class="pray-step" id="prayStep3" hidden>
+            <div class="pray-kicker">Your prayer was heard</div>
+            <div class="pray-result" id="prayResult"></div>
+            <div class="pray-num" id="prayNum"></div>
+            <button class="pray-btn ghost" id="prayAgain" type="button">Close</button>
+        </div>
+    </div>
+
+    <script>
+        (function () {
+            var PHRASES = ["Your time will come.", "Keep going. Something is coming.", "Trust the process.", "What is meant for you will find you.", "You are closer than you think.", "The door you knock on is already opening.", "Be patient. It is on its way.", "Someone is praying for you too.", "Not yet does not mean never.", "Your silence is being heard.", "Luck follows the ones who keep walking.", "Tonight, rest. Tomorrow, rise.", "What you lost will come back in another form.", "You were never behind.", "The sign you asked for is closer than you think.", "Stay soft. Stay dangerous.", "Everything you need is already in motion.", "Pray less for it. Prepare more for it.", "Your name is already written somewhere.", "This is not the end of your story."];
+            var pray = document.getElementById('pray');
+            var s1 = document.getElementById('prayStep1'), s2 = document.getElementById('prayStep2'), s3 = document.getElementById('prayStep3');
+            var wait = document.getElementById('prayWait'), result = document.getElementById('prayResult'), num = document.getElementById('prayNum');
+            function show(step) { [s1, s2, s3].forEach(function (s) { s.hidden = s !== step; }); }
+            function open() { show(s1); pray.classList.add('open'); pray.setAttribute('aria-hidden', 'false'); }
+            function close() { pray.classList.remove('open'); pray.setAttribute('aria-hidden', 'true'); }
+            document.querySelectorAll('[data-pray]').forEach(function (b) { b.addEventListener('click', function (e) { e.preventDefault(); open(); }); });
+            document.getElementById('prayClose').addEventListener('click', close);
+            document.getElementById('prayAgain').addEventListener('click', close);
+            document.addEventListener('keydown', function (e) { if (e.key === 'Escape') close(); });
+            document.getElementById('praySend').addEventListener('click', function () {
+                show(s2);
+                var dots = 0, iv = setInterval(function () { dots = (dots + 1) % 4; wait.textContent = 'Sending' + '.'.repeat(dots); }, 300);
+                setTimeout(function () {
+                    clearInterval(iv);
+                    var i = Math.floor(Math.random() * PHRASES.length), text = PHRASES[i];
+                    num.textContent = 'Prayer N\u00b0 ' + String(Math.floor(Math.random() * 90000) + 10000);
+                    result.textContent = ''; show(s3);
+                    var k = 0, t = setInterval(function () { result.textContent = text.slice(0, ++k); if (k >= text.length) clearInterval(t); }, 45);
+                }, 1500);
+            });
+            var v = new URLSearchParams(location.search).get('v') || '1';
+            document.querySelectorAll('[data-variant]').forEach(function (el) { if (el.getAttribute('data-variant') !== v) el.remove(); });
+            document.querySelectorAll('.pv-switch a').forEach(function (a) { if (a.getAttribute('data-v') === v) a.classList.add('on'); });
+            if (v === '2') { document.getElementById('menuBtn').click(); }
+        })();
+    </script>
+</body>
+
+</html>
