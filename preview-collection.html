@@ -671,30 +671,6 @@
         .pv-switch a { background: #fff; color: #000; border: 1px solid #000; padding: 6px 10px; margin-left: -1px; }
         .pv-switch a.on { background: #000; color: #fff; }
 
-        /* ===== COMMENTAIRES (aperçu) ===== */
-        .comments { width: 881px; max-width: 100%; border: 1px solid #000; border-top: none; padding: 40px 30px 36px; display: grid;
-            grid-template-columns: 1fr 1fr; gap: 60px; }
-        .comments-head { display: flex; justify-content: space-between; align-items: baseline; margin-bottom: 24px; }
-        .comments-title { font-size: 11px; text-transform: uppercase; letter-spacing: 0.2em; }
-        .comments-count { font: 400 11px/1 'Courier New', monospace; letter-spacing: 0.15em; }
-        .comment { border-top: 1px solid #000; padding: 18px 0; }
-        .comment:last-child { border-bottom: 1px solid #000; }
-        .comment-meta { display: flex; justify-content: space-between; font: 400 10px/1 'Courier New', monospace;
-            letter-spacing: 0.15em; text-transform: uppercase; margin-bottom: 10px; }
-        .comment-name { font-family: Arial, sans-serif; font-weight: 700; }
-        .comment-text { font-size: 12px; text-transform: uppercase; letter-spacing: 0.05em; line-height: 1.8; font-weight: 400; }
-        .comment-form { display: flex; flex-direction: column; gap: 12px; }
-        .comment-form input, .comment-form textarea { width: 100%; border: 1px solid #000; border-radius: 0; background: #fff;
-            padding: 14px; font: 400 16px/1.4 Arial, sans-serif; text-transform: uppercase; letter-spacing: 0.05em;
-            color: #000; outline: none; -webkit-appearance: none; }
-        .comment-form textarea { min-height: 120px; resize: vertical; }
-        .comment-form input::placeholder, .comment-form textarea::placeholder { color: #000; opacity: 0.4; }
-        .comment-form .hint { font: 400 10px/1.6 'Courier New', monospace; letter-spacing: 0.1em; text-transform: uppercase; }
-        .comment-form .add-to-cart { margin-top: 4px; }
-        .comment-thanks { font: 700 12px/1.8 Arial, sans-serif; text-transform: uppercase; letter-spacing: 0.1em;
-            border: 1px solid #000; padding: 18px; }
-        @media (max-width: 720px) { .comments { width: 100%; grid-template-columns: 1fr; padding: 32px 20px 28px; gap: 36px; } }
-    
         /* ===== SEND A PRAYER (aperçu) ===== */
         .pray-word { display: block; margin-top: 14px; text-align: center; font-family: 'Courier New', monospace;
             font-size: 11px; letter-spacing: 0.3em; text-transform: uppercase; color: #000; cursor: pointer;
@@ -726,17 +702,11 @@
         .pray-step[hidden] { display: none !important; }
         .pray-step { display: flex; flex-direction: column; align-items: center; }
         @media (max-width: 720px) { .pray-title { font-size: 1.25rem; } .pray-result { font-size: 1.1rem; } }
-    
-        /* 3 produits (aperçu) */
-        .grid { grid-template-columns: repeat(3, 440px); }
-        .comments { width: 1323px; }
-        @media (max-width: 1340px) { .grid { grid-template-columns: repeat(3, minmax(0, 1fr)); width: 100%; } .comments { width: 100%; } }
-        @media (max-width: 720px) { .grid { grid-template-columns: repeat(2, 1fr); } }
     </style>
 </head>
 
 <body>
-    <div class="pv-banner">Aperçu local # Collection : commentaires + send a prayer</div><div class="pv-switch"><a data-v="1" href="?v=1">1 # Bandeau</a><a data-v="2" href="?v=2">2 # Menu</a><a data-v="3" href="?v=3">3 # Symbole</a></div>
+    <div class="pv-banner">Aperçu # Collection : send a prayer</div><div class="pv-switch"><a data-v="1" href="?v=1">1 # Bandeau</a><a data-v="2" href="?v=2">2 # Menu</a><a data-v="3" href="?v=3">3 # Symbole</a></div>
     <button class="menu-btn" id="menuBtn" type="button" aria-label="Open menu">
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1" stroke-linecap="square">
             <line x1="2" y1="5" x2="22" y2="5" />
@@ -746,18 +716,18 @@
     </button>
 
     <div class="logo-bar">
-        <a href="index.html" aria-label="Pray For Me">
+        <a href="preview-prayer.html" aria-label="Pray For Me">
             <img src="logos/logotypeeverlast.jpeg" alt="PRAY FOR ME" class="logo" />
         </a>
         <button type="button" class="cart-btn" id="cartBtn" aria-label="Open cart">Cart (<span id="cartCount">0</span>)</button>
     </div>
     <nav class="nav-strip">
-        <a href="collection.html">Shop</a>
+        <a href="preview-collection.html">Shop</a>
         <a href="#" data-pray data-variant="1">Pray</a>
     </nav>
 
     <section class="grid">
-        <a class="card" href="product.html">
+        <a class="card" href="preview-product.html">
             <div class="card-media" style="background-color: #ffffff;">
                 <img class="flat" src="images/tongs-verso.jpeg" alt="DRAMA TONGS — sole" loading="lazy" />
                 <img class="worn" src="images/tongs-recto.jpeg" alt="" loading="lazy" />
@@ -768,7 +738,7 @@
             </div>
         </a>
 
-        <a class="card" href="tote.html">
+        <a class="card" href="preview-tote.html">
             <div class="card-media">
                 <img class="flat" src="images/BagwBG4.jpeg" alt="Mugshot Bag" loading="lazy" />
                 <img class="worn" src="images/BagwBG4.jpeg" alt="" loading="lazy" />
@@ -778,53 +748,8 @@
                 <span>35 EUR</span>
             </div>
         </a>
-        <a class="card" href="#">
-            <div class="card-media">
-                <img class="flat" src="data:image/svg+xml;utf8,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 400 400'%3E%3Crect width='400' height='400' fill='white'/%3E%3Cg fill='none' stroke='black' stroke-width='3'%3E%3Cpath d='M110 250 C110 150 150 105 200 105 C250 105 290 150 290 250'/%3E%3Crect x='100' y='250' width='200' height='55'/%3E%3Cline x1='130' y1='250' x2='130' y2='305'/%3E%3Cline x1='160' y1='250' x2='160' y2='305'/%3E%3Cline x1='190' y1='250' x2='190' y2='305'/%3E%3Cline x1='220' y1='250' x2='220' y2='305'/%3E%3Cline x1='250' y1='250' x2='250' y2='305'/%3E%3Cline x1='280' y1='250' x2='280' y2='305'/%3E%3Ccircle cx='200' cy='92' r='14'/%3E%3C/g%3E%3Ctext x='200' y='350' font-family='Courier New' font-size='13' text-anchor='middle' letter-spacing='3'%3EIMAGE A VENIR%3C/text%3E%3C/svg%3E" alt="PFM BEANIE" />
-                <img class="worn" src="data:image/svg+xml;utf8,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 400 400'%3E%3Crect width='400' height='400' fill='white'/%3E%3Cg fill='none' stroke='black' stroke-width='3'%3E%3Cpath d='M110 250 C110 150 150 105 200 105 C250 105 290 150 290 250'/%3E%3Crect x='100' y='250' width='200' height='55'/%3E%3Cline x1='130' y1='250' x2='130' y2='305'/%3E%3Cline x1='160' y1='250' x2='160' y2='305'/%3E%3Cline x1='190' y1='250' x2='190' y2='305'/%3E%3Cline x1='220' y1='250' x2='220' y2='305'/%3E%3Cline x1='250' y1='250' x2='250' y2='305'/%3E%3Cline x1='280' y1='250' x2='280' y2='305'/%3E%3Ccircle cx='200' cy='92' r='14'/%3E%3C/g%3E%3Ctext x='200' y='350' font-family='Courier New' font-size='13' text-anchor='middle' letter-spacing='3'%3EIMAGE A VENIR%3C/text%3E%3C/svg%3E" alt="" />
-            </div>
-            <div class="card-meta">
-                <span>PFM BEANIE</span>
-                <span>XX EUR</span>
-            </div>
-        </a>
-    </section>
 
-    <section class="comments" id="comments">
-        <div>
-            <div class="comments-head">
-                <span class="comments-title">Comments</span>
-                <span class="comments-count">(3)</span>
-            </div>
-            <div class="comment">
-                <div class="comment-meta"><span class="comment-name">LOU</span><span>02/11/2026</span></div>
-                <div class="comment-text">The Mugshot Bag goes with everything. Waiting for the next drop.</div>
-            </div>
-            <div class="comment">
-                <div class="comment-meta"><span class="comment-name">MAX.B</span><span>28/10/2026</span></div>
-                <div class="comment-text">Took my usual size (42), fits perfectly. Everyone asks where they are from.</div>
-            </div>
-            <div class="comment">
-                <div class="comment-meta"><span class="comment-name">ANONYMOUS</span><span>25/10/2026</span></div>
-                <div class="comment-text">Pray for me. Literally.</div>
-            </div>
-        </div>
-        <div>
-            <div class="comments-head"><span class="comments-title">Leave a comment</span></div>
-            <form class="comment-form" id="commentForm">
-                <input type="text" name="name" maxlength="30" placeholder="Name (optional)" />
-                <textarea name="text" maxlength="500" required placeholder="Your comment"></textarea>
-                <div class="hint">Comments are reviewed before they appear. Do not share personal information.</div>
-                <button type="submit" class="add-to-cart">Post comment</button>
-            </form>
-        </div>
     </section>
-    <script>
-        document.getElementById('commentForm').addEventListener('submit', function (e) {
-            e.preventDefault();
-            this.outerHTML = '<div class="comment-thanks">Thank you. Your comment will appear after review.</div>';
-        });
-    </script>
 
     <button type="button" class="pray-symbol" data-pray data-variant="3" aria-label="Send a prayer"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.2" stroke-linecap="square"><line x1="12" y1="2" x2="12" y2="22"/><line x1="5" y1="8" x2="19" y2="8"/></svg></button>
     <footer>
@@ -844,7 +769,7 @@
             <img class="overlay-logo" src="logos/logotypeeverlast-removebg-preview.png" alt="PRAY FOR ME" />
             <div class="overlay-clock" id="overlayClock"></div>
             <nav class="overlay-nav">
-                <a href="collection.html">shop</a>
+                <a href="preview-collection.html">shop</a>
                 <a href="#" data-pray data-variant="2">pray</a>
             </nav>
             <div class="overlay-social">
