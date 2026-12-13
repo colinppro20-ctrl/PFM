@@ -396,6 +396,29 @@
         .pray-step[hidden] { display: none !important; }
         .pray-step { display: flex; flex-direction: column; align-items: center; }
         @media (max-width: 720px) { .pray-title { font-size: 1.25rem; } .pray-result { font-size: 1.1rem; } }
+
+        /* ===== Sketch (aperçu) ===== */
+        .sk { position: relative; display: inline-block; }
+        .sk > svg.sk-frame { position: absolute; inset: -6px; width: calc(100% + 12px); height: calc(100% + 12px);
+            overflow: visible; pointer-events: none; }
+        .sk-frame path, .sk-draw path, .sk-draw circle { fill: none; stroke: #000; stroke-width: 1.6; stroke-linecap: round;
+            stroke-linejoin: round; filter: url(#skFilter); }
+        .sk .pray-input { border: none; margin-bottom: 0; background: transparent; display: block; }
+        .sk-input { margin-bottom: 26px; width: min(480px, 100%); }
+        .sk-input .pray-input { width: 100%; }
+        .sk-btn .pray-btn, .sk-btn .pray-btn:hover { background: transparent; color: #000; border: none; }
+        .sk-btn:hover svg.sk-frame path { stroke-width: 2.4; }
+        .sk-input.error svg.sk-frame path { stroke: #ff0000; }
+        .sk-draw.draw-in path { stroke-dasharray: var(--len, 300); stroke-dashoffset: var(--len, 300);
+            animation: skDraw var(--dur, 0.9s) ease forwards; animation-delay: var(--delay, 0s); }
+        @keyframes skDraw { to { stroke-dashoffset: 0; } }
+        .draw-in > svg.sk-frame { clip-path: inset(0 100% 0 0); animation: skReveal var(--dur, 0.8s) ease forwards;
+            animation-delay: var(--delay, 0s); }
+        @keyframes skReveal { to { clip-path: inset(0 0 0 0); } }
+        .sk-rise { width: 120px; height: 170px; overflow: visible; margin-bottom: 18px; }
+        .sk-slip { display: inline-block; padding: 22px 26px; margin-bottom: 18px; }
+        .sk-slip .pray-result { margin-bottom: 0; min-height: 1.4em; }
+        @media (prefers-reduced-motion: reduce) { .sk-draw.draw-in path { animation: none; stroke-dashoffset: 0; } .draw-in > svg.sk-frame { animation: none; clip-path: none; } }
     </style>
 </head>
 
@@ -555,52 +578,80 @@
         }
     </script>
 
+    <svg width="0" height="0" style="position:absolute" aria-hidden="true">
+        <filter id="skFilter"><feTurbulence id="skTurb" type="fractalNoise" baseFrequency="0.035" numOctaves="2" seed="1"/>
+        <feDisplacementMap in="SourceGraphic" scale="2.6"/></filter>
+    </svg>
     <div class="pray" id="pray" aria-hidden="true" role="dialog" aria-label="Send a prayer">
         <button class="pray-close" id="prayClose" type="button" aria-label="Close">&#215;</button>
         <img class="pray-logo" src="logos/logotypeeverlast.jpeg" alt="PRAY FOR ME" />
         <div class="pray-step" id="prayStep1">
             <div class="pray-kicker">Pray For Me</div>
             <div class="pray-title">Send prayers to receive luck</div>
-            <textarea class="pray-input" id="prayInput" maxlength="280" placeholder="Write your prayer"></textarea>
-            <button class="pray-btn" id="praySend" type="button">Send your prayer</button>
+            <div class="sk sk-input draw-in" id="prayInputWrap" style="--len:420;--dur:.8s"><svg class='sk-frame' viewBox='0 0 100 100' preserveAspectRatio='none'><path vector-effect='non-scaling-stroke' d='M1.5 2.5 C30 0.8 70 3 98.6 1.4 C99.4 30 97.8 70 99 98.2 C70 99.6 30 97.6 1.2 99 C2.4 70 0.6 30 1.5 2.5'/></svg>
+                <textarea class="pray-input" id="prayInput" maxlength="280" placeholder="Write your prayer"></textarea>
+            </div>
+            <div class="sk sk-btn draw-in" style="--len:420;--dur:.7s;--delay:.25s"><svg class='sk-frame' viewBox='0 0 100 100' preserveAspectRatio='none'><path vector-effect='non-scaling-stroke' d='M1.5 2.5 C30 0.8 70 3 98.6 1.4 C99.4 30 97.8 70 99 98.2 C70 99.6 30 97.6 1.2 99 C2.4 70 0.6 30 1.5 2.5'/></svg>
+                <button class="pray-btn" id="praySend" type="button">Send your prayer</button>
+            </div>
         </div>
         <div class="pray-step" id="prayStep2" hidden>
+            <svg class="sk-rise sk-draw" id="prayRise" viewBox="0 0 120 170">
+                <path d="M60 165 C38 140 84 124 60 100 C38 78 82 64 60 42" />
+                <path d="M60 30 L63 20 L60 10 L57 20 Z M50 20 L60 23 L70 20 L60 17 Z" />
+            </svg>
             <div class="pray-wait" id="prayWait">Sending</div>
         </div>
         <div class="pray-step" id="prayStep3" hidden>
             <div class="pray-kicker">Your prayer was heard</div>
-            <div class="pray-result" id="prayResult"></div>
-            <div class="pray-num" id="prayNum"></div>
-            <button class="pray-btn ghost" id="prayAgain" type="button">Close</button>
+            <div class="sk sk-slip" id="praySlip"><svg class='sk-frame' viewBox='0 0 100 100' preserveAspectRatio='none'><path vector-effect='non-scaling-stroke' d='M1.5 2.5 C30 0.8 70 3 98.6 1.4 C99.4 30 97.8 70 99 98.2 C70 99.6 30 97.6 1.2 99 C2.4 70 0.6 30 1.5 2.5'/></svg>
+                <div class="pray-result" id="prayResult"></div>
+            </div>
+            <div class="sk sk-btn" style="margin-top:20px"><svg class='sk-frame' viewBox='0 0 100 100' preserveAspectRatio='none'><path vector-effect='non-scaling-stroke' d='M1.5 2.5 C30 0.8 70 3 98.6 1.4 C99.4 30 97.8 70 99 98.2 C70 99.6 30 97.6 1.2 99 C2.4 70 0.6 30 1.5 2.5'/></svg>
+                <button class="pray-btn" id="prayAgain" type="button">Close</button>
+            </div>
         </div>
     </div>
 
     <script>
         (function () {
             var PHRASES = ["Your time will come.", "Keep going. Something is coming.", "Trust the process.", "What is meant for you will find you.", "You are closer than you think.", "The door you knock on is already opening.", "Be patient. It is on its way.", "Someone is praying for you too.", "Not yet does not mean never.", "Your silence is being heard.", "Luck follows the ones who keep walking.", "Tonight, rest. Tomorrow, rise.", "What you lost will come back in another form.", "You were never behind.", "The sign you asked for is closer than you think.", "Stay soft. Stay dangerous.", "Everything you need is already in motion.", "Pray less for it. Prepare more for it.", "Your name is already written somewhere.", "This is not the end of your story."];
-            var pray = document.getElementById('pray');
+            var pray = document.getElementById('pray'), turb = document.getElementById('skTurb');
             var s1 = document.getElementById('prayStep1'), s2 = document.getElementById('prayStep2'), s3 = document.getElementById('prayStep3');
-            var wait = document.getElementById('prayWait'), result = document.getElementById('prayResult'), num = document.getElementById('prayNum');
-            function show(step) { [s1, s2, s3].forEach(function (s) { s.hidden = s !== step; }); }
-            var input = document.getElementById('prayInput');
-            function open() { show(s1); input.value = ''; input.classList.remove('error'); pray.classList.add('open'); pray.setAttribute('aria-hidden', 'false'); setTimeout(function () { input.focus(); }, 350); }
-            function close() { pray.classList.remove('open'); pray.setAttribute('aria-hidden', 'true'); }
+            var wait = document.getElementById('prayWait'), result = document.getElementById('prayResult');
+            var input = document.getElementById('prayInput'), wrap = document.getElementById('prayInputWrap');
+            var rise = document.getElementById('prayRise'), slip = document.getElementById('praySlip');
+            var reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches, boil = null;
+            function replay(el) { el.classList.remove('draw-in'); void el.offsetWidth; el.classList.add('draw-in'); }
+            function show(step) {
+                [s1, s2, s3].forEach(function (s) { s.hidden = s !== step; });
+                step.querySelectorAll('.draw-in').forEach(replay);
+            }
+            function startBoil() { if (reduce || boil) return; var n = 1; boil = setInterval(function () { n = n % 3 + 1; turb.setAttribute('seed', n); }, 140); }
+            function stopBoil() { clearInterval(boil); boil = null; }
+            function open() { show(s1); input.value = ''; wrap.classList.remove('error'); pray.classList.add('open'); pray.setAttribute('aria-hidden', 'false'); startBoil(); setTimeout(function () { input.focus(); }, 350); }
+            function close() { pray.classList.remove('open'); pray.setAttribute('aria-hidden', 'true'); stopBoil(); }
             document.querySelectorAll('[data-pray]').forEach(function (b) { b.addEventListener('click', function (e) { e.preventDefault(); open(); }); });
             document.getElementById('prayClose').addEventListener('click', close);
             document.getElementById('prayAgain').addEventListener('click', close);
             document.addEventListener('keydown', function (e) { if (e.key === 'Escape') close(); });
-            input.addEventListener('input', function () { input.classList.remove('error'); });
+            input.addEventListener('input', function () { wrap.classList.remove('error'); });
             document.getElementById('praySend').addEventListener('click', function () {
-                if (!input.value.trim()) { input.classList.add('error'); input.focus(); return; }
-                show(s2);
+                if (!input.value.trim()) { wrap.classList.add('error'); input.focus(); return; }
+                rise.style.setProperty('--len', '260'); rise.style.setProperty('--dur', '1.4s');
+                rise.classList.add('draw-in'); show(s2);
                 var dots = 0, iv = setInterval(function () { dots = (dots + 1) % 4; wait.textContent = 'Sending' + '.'.repeat(dots); }, 300);
                 setTimeout(function () {
                     clearInterval(iv);
-                    var i = Math.floor(Math.random() * PHRASES.length), text = PHRASES[i];
-                    num.textContent = 'Prayer N\u00b0 ' + String(Math.floor(Math.random() * 90000) + 10000);
-                    result.textContent = ''; show(s3);
-                    var k = 0, t = setInterval(function () { result.textContent = text.slice(0, ++k); if (k >= text.length) clearInterval(t); }, 45);
-                }, 1500);
+                    var text = PHRASES[Math.floor(Math.random() * PHRASES.length)];
+                    result.textContent = '';
+                    slip.style.setProperty('--len', '420'); slip.style.setProperty('--dur', '.7s');
+                    slip.classList.add('draw-in'); show(s3);
+                    var k = 0;
+                    setTimeout(function () {
+                        var t = setInterval(function () { result.textContent = text.slice(0, ++k); if (k >= text.length) clearInterval(t); }, 45);
+                    }, reduce ? 0 : 600);
+                }, 1700);
             });
         })();
     </script>
