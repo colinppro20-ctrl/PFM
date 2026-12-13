@@ -699,6 +699,11 @@
         .pray-result { font: 700 1.4rem/1.4 'Courier New', monospace; text-transform: uppercase; letter-spacing: 0.06em;
             max-width: 560px; min-height: 2.8em; margin-bottom: 14px; }
         .pray-num { font: 400 10px/1 'Courier New', monospace; letter-spacing: 0.3em; text-transform: uppercase; margin-bottom: 36px; }
+        .pray-input { width: min(480px, 100%); min-height: 110px; border: 1px solid #000; border-radius: 0; background: #fff;
+            padding: 14px; font: 400 16px/1.5 'Courier New', monospace; text-transform: uppercase; letter-spacing: 0.05em;
+            color: #000; outline: none; resize: none; margin-bottom: 18px; -webkit-appearance: none; }
+        .pray-input::placeholder { color: #000; opacity: 0.4; }
+        .pray-input.error { border-color: #ff0000; }
         .pray-step[hidden] { display: none !important; }
         .pray-step { display: flex; flex-direction: column; align-items: center; }
         @media (max-width: 720px) { .pray-title { font-size: 1.25rem; } .pray-result { font-size: 1.1rem; } }
@@ -706,7 +711,7 @@
 </head>
 
 <body>
-    <div class="pv-banner">Aperçu # Collection : send a prayer</div><div class="pv-switch"><a data-v="1" href="?v=1">1 # Bandeau</a><a data-v="2" href="?v=2">2 # Menu</a><a data-v="3" href="?v=3">3 # Symbole</a></div>
+    <div class="pv-banner">Aperçu # Send a prayer : bandeau + menu + symbole</div>
     <button class="menu-btn" id="menuBtn" type="button" aria-label="Open menu">
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1" stroke-linecap="square">
             <line x1="2" y1="5" x2="22" y2="5" />
@@ -1156,6 +1161,7 @@
         <div class="pray-step" id="prayStep1">
             <div class="pray-kicker">Pray For Me</div>
             <div class="pray-title">Send prayers to receive luck</div>
+            <textarea class="pray-input" id="prayInput" maxlength="280" placeholder="Write your prayer"></textarea>
             <button class="pray-btn" id="praySend" type="button">Send your prayer</button>
         </div>
         <div class="pray-step" id="prayStep2" hidden>
@@ -1176,13 +1182,16 @@
             var s1 = document.getElementById('prayStep1'), s2 = document.getElementById('prayStep2'), s3 = document.getElementById('prayStep3');
             var wait = document.getElementById('prayWait'), result = document.getElementById('prayResult'), num = document.getElementById('prayNum');
             function show(step) { [s1, s2, s3].forEach(function (s) { s.hidden = s !== step; }); }
-            function open() { show(s1); pray.classList.add('open'); pray.setAttribute('aria-hidden', 'false'); }
+            var input = document.getElementById('prayInput');
+            function open() { show(s1); input.value = ''; input.classList.remove('error'); pray.classList.add('open'); pray.setAttribute('aria-hidden', 'false'); setTimeout(function () { input.focus(); }, 350); }
             function close() { pray.classList.remove('open'); pray.setAttribute('aria-hidden', 'true'); }
             document.querySelectorAll('[data-pray]').forEach(function (b) { b.addEventListener('click', function (e) { e.preventDefault(); open(); }); });
             document.getElementById('prayClose').addEventListener('click', close);
             document.getElementById('prayAgain').addEventListener('click', close);
             document.addEventListener('keydown', function (e) { if (e.key === 'Escape') close(); });
+            input.addEventListener('input', function () { input.classList.remove('error'); });
             document.getElementById('praySend').addEventListener('click', function () {
+                if (!input.value.trim()) { input.classList.add('error'); input.focus(); return; }
                 show(s2);
                 var dots = 0, iv = setInterval(function () { dots = (dots + 1) % 4; wait.textContent = 'Sending' + '.'.repeat(dots); }, 300);
                 setTimeout(function () {
@@ -1193,10 +1202,6 @@
                     var k = 0, t = setInterval(function () { result.textContent = text.slice(0, ++k); if (k >= text.length) clearInterval(t); }, 45);
                 }, 1500);
             });
-            var v = new URLSearchParams(location.search).get('v') || '1';
-            document.querySelectorAll('[data-variant]').forEach(function (el) { if (el.getAttribute('data-variant') !== v) el.remove(); });
-            document.querySelectorAll('.pv-switch a').forEach(function (a) { if (a.getAttribute('data-v') === v) a.classList.add('on'); });
-            if (v === '2') { document.getElementById('menuBtn').click(); }
         })();
     </script>
 </body>

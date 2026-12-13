@@ -766,16 +766,32 @@
             <form class="comment-form" id="commentForm">
                 <input type="text" name="name" maxlength="30" placeholder="Name (optional)" />
                 <textarea name="text" maxlength="500" required placeholder="Your comment"></textarea>
-                <div class="hint">Comments are reviewed before they appear. Do not share personal information.</div>
+                <div class="hint">Be respectful. Do not share personal information.</div>
                 <button type="submit" class="add-to-cart">Post comment</button>
             </form>
         </div>
     </section>
     <script>
-        document.getElementById('commentForm').addEventListener('submit', function (e) {
-            e.preventDefault();
-            this.outerHTML = '<div class="comment-thanks">Thank you. Your comment will appear after review.</div>';
-        });
+        (function () {
+            var form = document.getElementById('commentForm');
+            form.addEventListener('submit', function (e) {
+                e.preventDefault();
+                var name = form.name.value.trim() || 'Anonymous', text = form.text.value.trim();
+                if (!text) return;
+                var d = new Date(), pad = function (n) { return (n < 10 ? '0' : '') + n; };
+                var el = document.createElement('div');
+                el.className = 'comment';
+                el.innerHTML = '<div class="comment-meta"><span class="comment-name"></span><span></span></div><div class="comment-text"></div>';
+                el.querySelector('.comment-name').textContent = name;
+                el.querySelector('.comment-meta span:last-child').textContent = pad(d.getDate()) + '/' + pad(d.getMonth() + 1) + '/' + d.getFullYear();
+                el.querySelector('.comment-text').textContent = text;
+                var head = document.querySelector('.comments .comments-head');
+                head.parentNode.insertBefore(el, head.nextSibling);
+                var count = document.querySelector('.comments-count');
+                count.textContent = '(' + document.querySelectorAll('.comments .comment').length + ')';
+                form.reset();
+            });
+        })();
     </script>
 
     <footer>
