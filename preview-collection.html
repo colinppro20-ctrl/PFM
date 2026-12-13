@@ -730,6 +730,38 @@
         .sk-slip { display: inline-block; padding: 22px 26px; margin-bottom: 18px; }
         .sk-slip .pray-result { margin-bottom: 0; min-height: 1.4em; }
         @media (prefers-reduced-motion: reduce) { .sk-draw.draw-in path { animation: none; stroke-dashoffset: 0; } .draw-in > svg.sk-frame { animation: none; clip-path: none; } }
+
+        /* ===== Prière v6 : parchemin + oiseau + paquet (aperçu) ===== */
+        .pr-write, .pr-reveal { display: flex; flex-direction: column; align-items: center; position: relative; z-index: 2; }
+        .pr-write[hidden], .pr-reveal[hidden], .pr-item[hidden], .pr-anchor[hidden], .pr-status[hidden], .pr-hint[hidden], .pr-skip[hidden] { display: none !important; }
+        .sk-line path, .sk-line circle { fill: none; stroke: #000; stroke-width: 1.6; stroke-linecap: round; stroke-linejoin: round; filter: url(#skFilter); }
+        .pr-scroll { width: min(440px, 84vw); margin-bottom: 24px; }
+        .pr-roll { display: block; width: 100%; height: 28px; overflow: visible; position: relative; z-index: 1; }
+        .pr-paper { position: relative; height: 190px; margin: -2px 14px; }
+        .pr-paper-sides { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; pointer-events: none; }
+        .pr-paper .pray-input { border: none; background: transparent; width: 100%; height: 100%; min-height: 0; margin: 0;
+            padding: 18px 22px; resize: none; display: block; }
+        .pr-paper.error path { stroke: #ff0000; }
+        .pr-fly { position: absolute; inset: 0; pointer-events: none; overflow: hidden; z-index: 3; }
+        .pr-anchor { position: absolute; left: 50%; top: 55%; width: 0; height: 0; }
+        .pr-item { position: absolute; overflow: visible; }
+        #prRolled { left: -45px; top: -17px; width: 90px; height: 34px; }
+        #prPackage { left: -45px; top: -40px; width: 90px; height: 80px; padding: 0; background: none; border: none;
+            cursor: pointer; pointer-events: auto; }
+        #prPackage svg { width: 100%; height: 100%; overflow: visible; display: block; animation: prWobble 1.6s ease-in-out infinite; }
+        @keyframes prWobble { 0%, 100% { transform: rotate(-3deg); } 50% { transform: rotate(3deg); } }
+        #prBird { position: absolute; left: -55px; top: -78px; width: 110px; height: 66px; overflow: visible; }
+        #prBird .wing-down { display: none; }
+        #prBird.down .wing-up { display: none; }
+        #prBird.down .wing-down { display: inline; }
+        .pr-scrap { left: -9px; top: -7px; width: 18px; height: 14px; }
+        .pr-status, .pr-hint { position: absolute; left: 0; right: 0; top: calc(55% + 70px); text-align: center;
+            font: 400 11px/1.4 'Courier New', monospace; letter-spacing: 0.3em; text-transform: uppercase; padding: 0 20px; }
+        .pr-skip { position: absolute; left: 50%; bottom: 28px; transform: translateX(-50%); z-index: 4; background: none; border: none;
+            font: 400 10px/1 'Courier New', monospace; letter-spacing: 0.3em; text-transform: uppercase; text-decoration: underline;
+            cursor: pointer; color: #000; }
+        @media (max-width: 720px) { .pray-logo { margin-bottom: 24px; } .pr-paper { height: 160px; } }
+        @media (prefers-reduced-motion: reduce) { #prPackage svg { animation: none; } }
     </style>
 </head>
 
@@ -1185,74 +1217,237 @@
     <div class="pray" id="pray" aria-hidden="true" role="dialog" aria-label="Send a prayer">
         <button class="pray-close" id="prayClose" type="button" aria-label="Close">&#215;</button>
         <img class="pray-logo" src="logos/logotypeeverlast.jpeg" alt="PRAY FOR ME" />
-        <div class="pray-step" id="prayStep1">
+
+        <div class="pr-write" id="prWrite">
             <div class="pray-kicker">Pray For Me</div>
             <div class="pray-title">Send prayers to receive luck</div>
-            <div class="sk sk-input draw-in" id="prayInputWrap" style="--len:420;--dur:.8s"><svg class='sk-frame' viewBox='0 0 100 100' preserveAspectRatio='none'><path vector-effect='non-scaling-stroke' d='M1.5 2.5 C30 0.8 70 3 98.6 1.4 C99.4 30 97.8 70 99 98.2 C70 99.6 30 97.6 1.2 99 C2.4 70 0.6 30 1.5 2.5'/></svg>
-                <textarea class="pray-input" id="prayInput" maxlength="280" placeholder="Write your prayer"></textarea>
+            <div class="pr-scroll">
+                <svg class="pr-roll sk-line" viewBox="0 0 440 28" preserveAspectRatio="none">
+                    <path vector-effect="non-scaling-stroke" d="M14 4 H426 C434 4 434 24 426 24 H14 C6 24 6 4 14 4 Z M14 4 C20 5 20 23 14 24 M426 4 C420 5 420 23 426 24 M30 11 C60 9 90 12 120 10"/>
+                </svg>
+                <div class="pr-paper" id="prPaper">
+                    <svg class="pr-paper-sides sk-line" viewBox="0 0 100 100" preserveAspectRatio="none">
+                        <path vector-effect="non-scaling-stroke" d="M2 0 C1 30 3 70 2 100 M98 0 C99 35 97 65 98 100"/>
+                    </svg>
+                    <textarea class="pray-input" id="prayInput" maxlength="280" placeholder="Write your prayer"></textarea>
+                </div>
+                <svg class="pr-roll sk-line" id="prRollBottom" viewBox="0 0 440 28" preserveAspectRatio="none">
+                    <path vector-effect="non-scaling-stroke" d="M14 4 H426 C434 4 434 24 426 24 H14 C6 24 6 4 14 4 Z M14 4 C20 5 20 23 14 24 M426 4 C420 5 420 23 426 24 M320 18 C350 16 380 19 410 17"/>
+                </svg>
             </div>
-            <div class="sk sk-btn draw-in" style="--len:420;--dur:.7s;--delay:.25s"><svg class='sk-frame' viewBox='0 0 100 100' preserveAspectRatio='none'><path vector-effect='non-scaling-stroke' d='M1.5 2.5 C30 0.8 70 3 98.6 1.4 C99.4 30 97.8 70 99 98.2 C70 99.6 30 97.6 1.2 99 C2.4 70 0.6 30 1.5 2.5'/></svg>
+            <div class="sk sk-btn"><svg class='sk-frame' viewBox='0 0 100 100' preserveAspectRatio='none'><path vector-effect='non-scaling-stroke' d='M1.5 2.5 C30 0.8 70 3 98.6 1.4 C99.4 30 97.8 70 99 98.2 C70 99.6 30 97.6 1.2 99 C2.4 70 0.6 30 1.5 2.5'/></svg>
                 <button class="pray-btn" id="praySend" type="button">Send your prayer</button>
             </div>
         </div>
-        <div class="pray-step" id="prayStep2" hidden>
-            <svg class="sk-rise sk-draw" id="prayRise" viewBox="0 0 120 170">
-                <path d="M60 165 C38 140 84 124 60 100 C38 78 82 64 60 42" />
-                <path d="M60 30 L63 20 L60 10 L57 20 Z M50 20 L60 23 L70 20 L60 17 Z" />
-            </svg>
-            <div class="pray-wait" id="prayWait">Sending</div>
-        </div>
-        <div class="pray-step" id="prayStep3" hidden>
+
+        <div class="pr-reveal" id="prReveal" hidden>
             <div class="pray-kicker">Your prayer was heard</div>
-            <div class="sk sk-slip" id="praySlip"><svg class='sk-frame' viewBox='0 0 100 100' preserveAspectRatio='none'><path vector-effect='non-scaling-stroke' d='M1.5 2.5 C30 0.8 70 3 98.6 1.4 C99.4 30 97.8 70 99 98.2 C70 99.6 30 97.6 1.2 99 C2.4 70 0.6 30 1.5 2.5'/></svg>
+            <div class="sk sk-slip" id="praySlip" style="--dur:.7s"><svg class='sk-frame' viewBox='0 0 100 100' preserveAspectRatio='none'><path vector-effect='non-scaling-stroke' d='M1.5 2.5 C30 0.8 70 3 98.6 1.4 C99.4 30 97.8 70 99 98.2 C70 99.6 30 97.6 1.2 99 C2.4 70 0.6 30 1.5 2.5'/></svg>
                 <div class="pray-result" id="prayResult"></div>
             </div>
             <div class="sk sk-btn" style="margin-top:20px"><svg class='sk-frame' viewBox='0 0 100 100' preserveAspectRatio='none'><path vector-effect='non-scaling-stroke' d='M1.5 2.5 C30 0.8 70 3 98.6 1.4 C99.4 30 97.8 70 99 98.2 C70 99.6 30 97.6 1.2 99 C2.4 70 0.6 30 1.5 2.5'/></svg>
                 <button class="pray-btn" id="prayAgain" type="button">Close</button>
             </div>
         </div>
+
+        <div class="pr-fly" id="prFly">
+            <div class="pr-anchor" id="prGround">
+                <svg class="pr-item sk-line" id="prRolled" viewBox="0 0 90 34" hidden>
+                    <path d="M14 6 H76 C84 6 84 28 76 28 H14 C6 28 6 6 14 6 Z M76 6 C70 7 70 27 76 28 M43 6 V28 M47 6 V28 M45 28 L40 33 M45 28 L50 33"/>
+                </svg>
+                <button class="pr-item" id="prPackage" type="button" aria-label="Open the package" hidden>
+                    <svg class="sk-line" viewBox="0 0 90 80">
+                        <path d="M12 26 H78 V76 H12 Z M8 16 H82 V27 H8 Z M45 16 V76 M12 50 H78 M45 16 C34 2 26 8 41 16 M45 16 C56 2 64 8 49 16"/>
+                    </svg>
+                </button>
+            </div>
+            <div class="pr-anchor" id="prBirdMove" hidden>
+                <svg id="prBird" class="sk-line" viewBox="0 0 110 66">
+                    <path d="M22 40 C34 31 60 31 76 35 C82 36 86 33 89 30 M22 40 C40 47 62 46 76 38 M97 27 L106 30 L97 32 M22 40 L8 33 M22 40 L9 45 M52 45 L50 54 M60 45 L60 54"/>
+                    <circle cx="92" cy="28" r="6"/>
+                    <g class="wing-up"><path d="M48 35 C44 18 33 8 18 5 C31 14 39 23 42 35"/></g>
+                    <g class="wing-down"><path d="M48 37 C45 50 36 59 24 63 C35 53 41 46 44 37"/></g>
+                </svg>
+            </div>
+            <div class="pr-status" id="prStatus" hidden>Your prayer is on its way</div>
+            <div class="pr-hint" id="prHint" hidden>Tap the package</div>
+        </div>
+        <button class="pr-skip" id="prSkip" type="button" hidden>Skip</button>
     </div>
 
     <script>
         (function () {
             var PHRASES = ["Your time will come.", "Keep going. Something is coming.", "Trust the process.", "What is meant for you will find you.", "You are closer than you think.", "The door you knock on is already opening.", "Be patient. It is on its way.", "Someone is praying for you too.", "Not yet does not mean never.", "Your silence is being heard.", "Luck follows the ones who keep walking.", "Tonight, rest. Tomorrow, rise.", "What you lost will come back in another form.", "You were never behind.", "The sign you asked for is closer than you think.", "Stay soft. Stay dangerous.", "Everything you need is already in motion.", "Pray less for it. Prepare more for it.", "Your name is already written somewhere.", "This is not the end of your story."];
-            var pray = document.getElementById('pray'), turb = document.getElementById('skTurb');
-            var s1 = document.getElementById('prayStep1'), s2 = document.getElementById('prayStep2'), s3 = document.getElementById('prayStep3');
-            var wait = document.getElementById('prayWait'), result = document.getElementById('prayResult');
-            var input = document.getElementById('prayInput'), wrap = document.getElementById('prayInputWrap');
-            var rise = document.getElementById('prayRise'), slip = document.getElementById('praySlip');
-            var reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches, boil = null;
-            function replay(el) { el.classList.remove('draw-in'); void el.offsetWidth; el.classList.add('draw-in'); }
-            function show(step) {
-                [s1, s2, s3].forEach(function (s) { s.hidden = s !== step; });
-                step.querySelectorAll('.draw-in').forEach(replay);
+            function $(id) { return document.getElementById(id); }
+            var pray = $('pray'), turb = $('skTurb');
+            var write = $('prWrite'), paper = $('prPaper'), rollBottom = $('prRollBottom');
+            var input = $('prayInput'), sendBtn = $('praySend');
+            var fly = $('prFly'), ground = $('prGround'), birdMove = $('prBirdMove'), bird = $('prBird');
+            var rolled = $('prRolled'), pkg = $('prPackage');
+            var status = $('prStatus'), hint = $('prHint'), skipBtn = $('prSkip');
+            var reveal = $('prReveal'), slip = $('praySlip'), result = $('prayResult');
+            var reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+            var run = 0, boil = null, flap = null, typer = null;
+
+            function anim(el, kf, o) {
+                var opts = { fill: 'forwards', easing: 'ease-in-out' };
+                for (var k in o) opts[k] = o[k];
+                return el.animate(kf, opts).finished.catch(function () {});
             }
+            function wait(ms) { return new Promise(function (r) { setTimeout(r, ms); }); }
             function startBoil() { if (reduce || boil) return; var n = 1; boil = setInterval(function () { n = n % 3 + 1; turb.setAttribute('seed', n); }, 140); }
             function stopBoil() { clearInterval(boil); boil = null; }
-            function open() { show(s1); input.value = ''; wrap.classList.remove('error'); pray.classList.add('open'); pray.setAttribute('aria-hidden', 'false'); startBoil(); setTimeout(function () { input.focus(); }, 350); }
-            function close() { pray.classList.remove('open'); pray.setAttribute('aria-hidden', 'true'); stopBoil(); }
-            document.querySelectorAll('[data-pray]').forEach(function (b) { b.addEventListener('click', function (e) { e.preventDefault(); open(); }); });
-            document.getElementById('prayClose').addEventListener('click', close);
-            document.getElementById('prayAgain').addEventListener('click', close);
-            document.addEventListener('keydown', function (e) { if (e.key === 'Escape') close(); });
-            input.addEventListener('input', function () { wrap.classList.remove('error'); });
-            document.getElementById('praySend').addEventListener('click', function () {
-                if (!input.value.trim()) { wrap.classList.add('error'); input.focus(); return; }
-                rise.style.setProperty('--len', '260'); rise.style.setProperty('--dur', '1.4s');
-                rise.classList.add('draw-in'); show(s2);
-                var dots = 0, iv = setInterval(function () { dots = (dots + 1) % 4; wait.textContent = 'Sending' + '.'.repeat(dots); }, 300);
+            function startFlap() { stopFlap(); flap = setInterval(function () { bird.classList.toggle('down'); }, 130); }
+            function stopFlap() { clearInterval(flap); flap = null; bird.classList.remove('down'); }
+            function face(dir) { bird.style.transform = dir < 0 ? 'scaleX(-1)' : 'none'; }
+            function cancelAll() {
+                [paper, rollBottom, write, rolled, pkg, birdMove, reveal].forEach(function (el) {
+                    el.getAnimations().forEach(function (a) { if (typeof CSSAnimation !== 'undefined' && a instanceof CSSAnimation) return; a.cancel(); });
+                });
+                ground.querySelectorAll('.pr-scrap').forEach(function (s) { s.remove(); });
+                clearInterval(typer);
+            }
+            function reset() {
+                run++;
+                cancelAll(); stopFlap();
+                ground.appendChild(rolled); ground.appendChild(pkg);
+                write.hidden = false; reveal.hidden = true;
+                rolled.hidden = true; pkg.hidden = true; birdMove.hidden = true;
+                status.hidden = true; hint.hidden = true; skipBtn.hidden = true;
+                input.value = ''; paper.classList.remove('error');
+            }
+
+            function open() {
+                reset();
+                pray.classList.add('open'); pray.setAttribute('aria-hidden', 'false');
+                startBoil();
+                if (!reduce) {
+                    var h = paper.offsetHeight;
+                    anim(paper, [{ clipPath: 'inset(0 0 100% 0)' }, { clipPath: 'inset(0 0 0 0)' }], { duration: 900, delay: 250 });
+                    anim(rollBottom, [{ transform: 'translateY(-' + h + 'px)' }, { transform: 'translateY(0)' }], { duration: 900, delay: 250 });
+                }
+                setTimeout(function () { input.focus(); }, reduce ? 50 : 1150);
+            }
+            function close() {
+                run++; cancelAll(); stopFlap(); stopBoil();
+                pray.classList.remove('open'); pray.setAttribute('aria-hidden', 'true');
+            }
+
+            function packageReady() {
+                hint.hidden = false;
+                skipBtn.hidden = true;
+            }
+
+            async function send() {
+                if (!input.value.trim()) { paper.classList.add('error'); input.focus(); return; }
+                var my = ++run;
+                input.blur();
+                if (reduce) {
+                    write.hidden = true; pkg.hidden = false; packageReady(); return;
+                }
+                skipBtn.hidden = false;
+                var h = paper.offsetHeight;
+                // 1. Le parchemin s'enroule
+                await Promise.all([
+                    anim(paper, [{ clipPath: 'inset(0 0 0 0)' }, { clipPath: 'inset(0 0 100% 0)' }], { duration: 700 }),
+                    anim(rollBottom, [{ transform: 'translateY(0)' }, { transform: 'translateY(-' + h + 'px)' }], { duration: 700 })
+                ]);
+                if (my !== run) return;
+                await anim(write, [{ opacity: 1 }, { opacity: 0 }], { duration: 250 });
+                if (my !== run) return;
+                write.hidden = true;
+                rolled.hidden = false;
+                await anim(rolled, [{ transform: 'scale(.5)', opacity: 0 }, { transform: 'scale(1)', opacity: 1 }], { duration: 350, easing: 'ease-out' });
+                if (my !== run) return;
+                // 2. L'oiseau arrive et attrape le parchemin
+                face(1); birdMove.hidden = false; startFlap();
+                await anim(birdMove, [{ transform: 'translate(-70vw, -45vh)' }, { transform: 'translate(0, 0)' }], { duration: 1300, easing: 'cubic-bezier(.2,.7,.3,1)' });
+                if (my !== run) return;
+                rolled.getAnimations().forEach(function (a) { a.cancel(); });
+                birdMove.appendChild(rolled);
+                await wait(180);
+                if (my !== run) return;
+                await anim(birdMove, [{ transform: 'translate(0, 0)' }, { transform: 'translate(70vw, -55vh)' }], { duration: 1100, easing: 'cubic-bezier(.6,0,.8,.4)' });
+                if (my !== run) return;
+                birdMove.hidden = true; rolled.hidden = true; ground.appendChild(rolled);
+                // 3. Pause
+                status.hidden = false;
+                await wait(1300);
+                if (my !== run) return;
+                status.hidden = true;
+                // 4. Retour avec le paquet
+                face(-1); pkg.hidden = false; birdMove.appendChild(pkg); birdMove.hidden = false;
+                await anim(birdMove, [{ transform: 'translate(70vw, -40vh)' }, { transform: 'translate(0, -70px)' }], { duration: 1300, easing: 'cubic-bezier(.2,.7,.3,1)' });
+                if (my !== run) return;
+                ground.appendChild(pkg);
+                var leave = anim(birdMove, [{ transform: 'translate(0, -70px)' }, { transform: 'translate(-70vw, -55vh)' }], { duration: 1100, delay: 150, easing: 'cubic-bezier(.6,0,.8,.4)' });
+                await anim(pkg, [
+                    { transform: 'translateY(-70px)' }, { transform: 'translateY(0)', offset: 0.7 },
+                    { transform: 'translateY(-12px)', offset: 0.85 }, { transform: 'translateY(0)' }
+                ], { duration: 650, easing: 'ease-in' });
+                if (my !== run) return;
+                packageReady();
+                await leave;
+                if (my !== run) return;
+                birdMove.hidden = true; stopFlap();
+            }
+
+            function burst() {
+                for (var i = 0; i < 10; i++) {
+                    var ns = 'http://www.w3.org/2000/svg';
+                    var s = document.createElementNS(ns, 'svg');
+                    s.setAttribute('viewBox', '0 0 18 14');
+                    s.setAttribute('class', 'pr-item pr-scrap sk-line');
+                    var p = document.createElementNS(ns, 'path');
+                    var pts = [[Math.random() * 6, Math.random() * 5], [10 + Math.random() * 8, Math.random() * 4],
+                               [12 + Math.random() * 6, 9 + Math.random() * 5], [Math.random() * 7, 8 + Math.random() * 6]];
+                    p.setAttribute('d', 'M' + pts.map(function (q) { return q[0].toFixed(1) + ' ' + q[1].toFixed(1); }).join(' L') + ' Z');
+                    s.appendChild(p);
+                    ground.appendChild(s);
+                    var a = (i / 10) * Math.PI * 2 + Math.random() * 0.5, d = 90 + Math.random() * 90;
+                    s.animate([
+                        { transform: 'translate(0,0) rotate(0deg)', opacity: 1 },
+                        { transform: 'translate(' + (Math.cos(a) * d).toFixed(0) + 'px,' + (Math.sin(a) * d + 40).toFixed(0) + 'px) rotate(' + (Math.random() * 540 - 270).toFixed(0) + 'deg)', opacity: 0 }
+                    ], { duration: 800 + Math.random() * 300, easing: 'cubic-bezier(.2,.8,.4,1)', fill: 'forwards' });
+                }
+            }
+
+            function showMessage() {
+                var text = PHRASES[Math.floor(Math.random() * PHRASES.length)];
+                hint.hidden = true; skipBtn.hidden = true; status.hidden = true;
+                reveal.hidden = false;
+                result.textContent = '';
+                slip.classList.remove('draw-in'); void slip.offsetWidth; slip.classList.add('draw-in');
+                var k = 0;
                 setTimeout(function () {
-                    clearInterval(iv);
-                    var text = PHRASES[Math.floor(Math.random() * PHRASES.length)];
-                    result.textContent = '';
-                    slip.style.setProperty('--len', '420'); slip.style.setProperty('--dur', '.7s');
-                    slip.classList.add('draw-in'); show(s3);
-                    var k = 0;
-                    setTimeout(function () {
-                        var t = setInterval(function () { result.textContent = text.slice(0, ++k); if (k >= text.length) clearInterval(t); }, 45);
-                    }, reduce ? 0 : 600);
-                }, 1700);
-            });
+                    clearInterval(typer);
+                    typer = setInterval(function () { result.textContent = text.slice(0, ++k); if (k >= text.length) clearInterval(typer); }, 45);
+                }, reduce ? 0 : 600);
+            }
+
+            function openPackage() {
+                if (pkg.hidden || hint.hidden) return;
+                var my = run;
+                hint.hidden = true; pkg.hidden = true;
+                if (!reduce) burst();
+                setTimeout(function () { if (my === run) showMessage(); }, reduce ? 0 : 450);
+            }
+
+            function skip() {
+                run++; cancelAll(); stopFlap();
+                write.hidden = true; rolled.hidden = true; birdMove.hidden = true; pkg.hidden = true;
+                ground.appendChild(rolled); ground.appendChild(pkg);
+                showMessage();
+            }
+
+            document.querySelectorAll('[data-pray]').forEach(function (b) { b.addEventListener('click', function (e) { e.preventDefault(); open(); }); });
+            $('prayClose').addEventListener('click', close);
+            $('prayAgain').addEventListener('click', close);
+            document.addEventListener('keydown', function (e) { if (e.key === 'Escape' && pray.classList.contains('open')) close(); });
+            input.addEventListener('input', function () { paper.classList.remove('error'); });
+            sendBtn.addEventListener('click', send);
+            pkg.addEventListener('click', openPackage);
+            skipBtn.addEventListener('click', skip);
         })();
     </script>
 </body>
