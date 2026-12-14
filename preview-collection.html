@@ -762,7 +762,7 @@
         .pr-skip { position: absolute; left: 50%; bottom: 28px; transform: translateX(-50%); z-index: 4; background: none; border: none;
             font: 400 10px/1 'Courier New', monospace; letter-spacing: 0.3em; text-transform: uppercase; text-decoration: underline;
             cursor: pointer; color: #000; }
-        @media (max-width: 720px) { .pray-logo { margin-bottom: 24px; } .pr-paper { height: 160px; } }
+        @media (max-width: 720px) { .pr-logo-wrap { margin-bottom: 24px; } .pr-paper { height: 160px; } }
         @media (prefers-reduced-motion: reduce) { #prPackage svg { animation: none; } }
         /* Traits plus épais */
         .sk-line path, .sk-line circle, .sk-frame path { stroke-width: 2.6; }
@@ -778,6 +778,9 @@
         .pr-blood path { fill: #ff0000; stroke: none; filter: url(#skFilter); }
         .pr-blood .drip { transform-box: fill-box; transform-origin: top; }
         .pr-feather { left: -7px; top: -12px; width: 14px; height: 24px; }
+        .pr-logo-wrap { position: relative; margin-bottom: 40px; z-index: 4; }
+        .pr-logo-wrap .pray-logo { display: block; margin: 0; }
+        @media (max-width: 720px) { .pr-logo-wrap { margin-bottom: 24px; } }
     </style>
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
@@ -1235,7 +1238,7 @@
     </svg>
     <div class="pray" id="pray" aria-hidden="true" role="dialog" aria-label="Send a prayer">
         <button class="pray-close" id="prayClose" type="button" aria-label="Close">&#215;</button>
-        <img class="pray-logo" src="logos/logotypeeverlast.jpeg" alt="PRAY FOR ME" />
+        <div class="pr-logo-wrap" id="prLogoWrap"><img class="pray-logo" src="logos/logotypeeverlast.jpeg" alt="PRAY FOR ME" /></div>
 
         <div class="pr-write" id="prWrite">
             <div class="pray-kicker">Pray For Me</div>
@@ -1302,7 +1305,7 @@
             var rolled = $('prRolled'), pkg = $('prPackage');
             var status = $('prStatus'), hint = $('prHint'), skipBtn = $('prSkip');
             var reveal = $('prReveal'), slip = $('praySlip'), result = $('prayResult');
-            var logo = pray.querySelector('.pray-logo');
+            var logo = pray.querySelector('.pray-logo'), logoWrap = $('prLogoWrap');
             var reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
             var run = 0, boil = null, flap = null, typer = null;
 
@@ -1318,10 +1321,10 @@
             function stopFlap() { clearInterval(flap); flap = null; bird.classList.remove('down'); }
             function face(dir) { bird.style.transform = dir < 0 ? 'scaleX(-1)' : 'none'; }
             function cancelAll() {
-                [paper, rollBottom, write, rolled, pkg, birdMove, reveal, bird, logo].forEach(function (el) {
+                [paper, rollBottom, write, rolled, pkg, birdMove, reveal, bird, logo, logoWrap].forEach(function (el) {
                     el.getAnimations().forEach(function (a) { if (typeof CSSAnimation !== 'undefined' && a instanceof CSSAnimation) return; a.cancel(); });
                 });
-                fly.querySelectorAll('.pr-scrap, .pr-blood, .pr-feather').forEach(function (s) { s.remove(); });
+                pray.querySelectorAll('.pr-scrap, .pr-blood, .pr-feather').forEach(function (s) { s.remove(); });
                 clearInterval(typer);
             }
             function reset() {
@@ -1404,26 +1407,26 @@
                 stopFlap(); bird.classList.add('dead');
                 logo.animate([{ transform: 'none' }, { transform: 'translate(-6px,2px) rotate(-5deg)' }, { transform: 'translate(5px,-2px) rotate(4deg)' },
                               { transform: 'translate(-3px,1px) rotate(-2deg)' }, { transform: 'none' }], { duration: 420 });
-                splat(hx, hy);
+                splat(lr.width * 0.55, lr.height * 0.5); // la tache est collée au logo et le suit
                 feathers(hx + 10, hy + 10);
                 await wait(260);
                 if (my !== run) return;
                 // 6. Chute : l'oiseau tombe raide, le paquet tombe à côté
                 ground.appendChild(pkg);
-                var fall = anim(birdMove, [{ transform: 'translate(' + bx + 'px,' + by + 'px)' }, { transform: 'translate(70px, 52px)' }],
-                    { duration: 750, easing: 'cubic-bezier(.55,0,1,.45)' });
-                var spin = bird.animate([{ rotate: '0deg' }, { rotate: '-200deg', offset: 0.6 }, { rotate: '-360deg' }], { duration: 750, fill: 'forwards' }).finished.catch(function () {});
+                var fall = anim(birdMove, [{ transform: 'translate(' + bx + 'px,' + by + 'px)' }, { transform: 'translate(' + (bx + 60) + 'px, 110vh)' }],
+                    { duration: 1300, easing: 'cubic-bezier(.55,0,1,.45)' });
+                var spin = bird.animate([{ rotate: '0deg' }, { rotate: '-540deg' }], { duration: 1300, fill: 'forwards' }).finished.catch(function () {});
                 await anim(pkg, [
                     { transform: 'translate(' + (bx) + 'px,' + (by) + 'px) rotate(0deg)' },
-                    { transform: 'translate(-55px, 0) rotate(-12deg)', offset: 0.75 },
-                    { transform: 'translate(-55px, -14px) rotate(-6deg)', offset: 0.87 },
-                    { transform: 'translate(-55px, 0) rotate(0deg)' }
+                    { transform: 'translate(0, 0) rotate(-12deg)', offset: 0.75 },
+                    { transform: 'translate(0, -14px) rotate(-6deg)', offset: 0.87 },
+                    { transform: 'translate(0, 0) rotate(0deg)' }
                 ], { duration: 900, easing: 'ease-in' });
+                if (my !== run) return;
+                packageReady();
                 await Promise.all([fall, spin]);
                 if (my !== run) return;
-                bird.animate([{ transform: bird.style.transform + ' translateY(0)' }, { transform: bird.style.transform + ' translateY(-8px)' },
-                              { transform: bird.style.transform + ' translateY(0)' }], { duration: 260, easing: 'ease-out' });
-                packageReady();
+                birdMove.hidden = true;
             }
 
             function blob(cx, cy, r, n) {
@@ -1441,8 +1444,7 @@
                 var ns = 'http://www.w3.org/2000/svg';
                 var s = document.createElementNS(ns, 'svg');
                 s.setAttribute('viewBox', '0 0 130 110'); s.setAttribute('class', 'pr-blood');
-                var g = ground.getBoundingClientRect(), f = fly.getBoundingClientRect();
-                s.style.left = (g.left - f.left + x) + 'px'; s.style.top = (g.top - f.top + y) + 'px';
+                s.style.left = x + 'px'; s.style.top = y + 'px';
                 function add(d, cls) { var p = document.createElementNS(ns, 'path'); p.setAttribute('d', d); if (cls) p.setAttribute('class', cls); s.appendChild(p); return p; }
                 add(blob(65, 45, 17, 12));
                 for (var i = 0; i < 8; i++) {
@@ -1454,7 +1456,7 @@
                     var x0 = q[0], w = q[1], L = q[2];
                     return add('M' + (x0 - w / 2) + ' 52 V' + (52 + L) + ' A' + (w / 2) + ' ' + (w / 2) + ' 0 0 0 ' + (x0 + w / 2) + ' ' + (52 + L) + ' V52 Z', 'drip');
                 });
-                fly.appendChild(s);
+                logoWrap.appendChild(s);
                 s.animate([{ transform: 'scale(.2)', opacity: 0 }, { transform: 'scale(1.08)', opacity: 1, offset: 0.6 }, { transform: 'scale(1)', opacity: 1 }],
                     { duration: 220, easing: 'ease-out' });
                 dripEls.forEach(function (p, i) {
@@ -1503,8 +1505,11 @@
             function showMessage() {
                 var text = PHRASES[Math.floor(Math.random() * PHRASES.length)];
                 hint.hidden = true; skipBtn.hidden = true; status.hidden = true;
+                var before = logoWrap.getBoundingClientRect().top;
                 write.hidden = true; birdMove.hidden = true;
                 reveal.hidden = false;
+                var shift = before - logoWrap.getBoundingClientRect().top;
+                if (shift && !reduce) logoWrap.animate([{ transform: 'translateY(' + shift + 'px)' }, { transform: 'none' }], { duration: 500, easing: 'ease-in-out' });
                 result.textContent = '';
                 slip.classList.remove('draw-in'); void slip.offsetWidth; slip.classList.add('draw-in');
                 var k = 0;
