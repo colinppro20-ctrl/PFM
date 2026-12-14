@@ -425,11 +425,13 @@
         .pr-write[hidden], .pr-reveal[hidden], .pr-item[hidden], .pr-anchor[hidden], .pr-status[hidden], .pr-hint[hidden], .pr-skip[hidden] { display: none !important; }
         .sk-line path, .sk-line circle { fill: none; stroke: #000; stroke-width: 1.6; stroke-linecap: round; stroke-linejoin: round; filter: url(#skFilter); }
         .pr-scroll { width: min(440px, 84vw); margin-bottom: 24px; }
-        .pr-roll { display: block; width: 100%; height: 28px; overflow: visible; position: relative; z-index: 1; }
+        .pr-roll { display: block; width: calc(100% + 28px); margin: 0 -14px; height: auto; overflow: visible; position: relative; z-index: 1; }
         .pr-paper { position: relative; height: 190px; margin: -2px 14px; }
         .pr-paper-sides { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; pointer-events: none; }
         .pr-paper .pray-input { border: none; background: transparent; width: 100%; height: 100%; min-height: 0; margin: 0;
-            padding: 18px 22px; resize: none; display: block; }
+            padding: 22px 30px; resize: none; display: block; font-family: 'Caveat', cursive; font-size: 26px; font-weight: 500;
+            line-height: 1.25; text-transform: none; letter-spacing: 0.01em; }
+        .pr-paper .pray-input::placeholder { font-family: 'Caveat', cursive; text-transform: none; opacity: 0.45; }
         .pr-paper.error path { stroke: #ff0000; }
         .pr-fly { position: absolute; inset: 0; pointer-events: none; overflow: hidden; z-index: 3; }
         .pr-anchor { position: absolute; left: 50%; top: 55%; width: 0; height: 0; }
@@ -451,7 +453,14 @@
             cursor: pointer; color: #000; }
         @media (max-width: 720px) { .pray-logo { margin-bottom: 24px; } .pr-paper { height: 160px; } }
         @media (prefers-reduced-motion: reduce) { #prPackage svg { animation: none; } }
+        /* Traits plus épais */
+        .sk-line path, .sk-line circle, .sk-frame path { stroke-width: 2.6; }
+        .sk-line .pr-thin { stroke-width: 1.6; }
+        .sk-btn:hover svg.sk-frame path { stroke-width: 3.4; }
     </style>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Caveat:wght@500&display=swap" rel="stylesheet" />
 </head>
 
 <body>
@@ -622,18 +631,12 @@
             <div class="pray-kicker">Pray For Me</div>
             <div class="pray-title">Send prayers to receive luck</div>
             <div class="pr-scroll">
-                <svg class="pr-roll sk-line" viewBox="0 0 440 28" preserveAspectRatio="none">
-                    <path vector-effect="non-scaling-stroke" d="M14 4 H426 C434 4 434 24 426 24 H14 C6 24 6 4 14 4 Z M14 4 C20 5 20 23 14 24 M426 4 C420 5 420 23 426 24 M30 11 C60 9 90 12 120 10"/>
-                </svg>
+                <svg class="pr-roll sk-line" viewBox="0 0 460 40"><path vector-effect="non-scaling-stroke" d="M30 8 H430 C438 8 438 32 430 32 H30 C22 32 22 8 30 8 Z M30 8 C37 10 37 30 30 32 M30 14 C34 15 34 25 30 26 M430 8 C423 10 423 30 430 32 M430 14 C426 15 426 25 430 26 M24 20 H17 M436 20 H443 M56 15 C120 13 190 16 250 14 M300 26 C330 25 360 27 390 26"/><circle vector-effect="non-scaling-stroke" cx="11" cy="20" r="6.5"/><circle vector-effect="non-scaling-stroke" cx="449" cy="20" r="6.5"/><circle vector-effect="non-scaling-stroke" cx="11" cy="20" r="2"/><circle vector-effect="non-scaling-stroke" cx="449" cy="20" r="2"/></svg>
                 <div class="pr-paper" id="prPaper">
-                    <svg class="pr-paper-sides sk-line" viewBox="0 0 100 100" preserveAspectRatio="none">
-                        <path vector-effect="non-scaling-stroke" d="M2 0 C1 30 3 70 2 100 M98 0 C99 35 97 65 98 100"/>
-                    </svg>
+                    <svg class="pr-paper-sides sk-line" viewBox="0 0 100 100" preserveAspectRatio="none"><path vector-effect="non-scaling-stroke" d="M2 0 C0.5 18 3 34 1.6 52 C0.6 70 3 84 2 100 M98 0 C99.4 20 97 38 98.5 56 C99.5 74 97.2 86 98 100"/><path class="pr-thin" vector-effect="non-scaling-stroke" d="M7 6 C30 5 70 7 93 6 M7 94 C30 95 70 93 93 94 M7 6 V10 M93 6 V10 M7 94 V90 M93 94 V90 M5 30 C6.5 32 6.5 36 5 38 M95 62 C93.6 64 93.6 68 95 70"/></svg>
                     <textarea class="pray-input" id="prayInput" maxlength="280" placeholder="Write your prayer"></textarea>
                 </div>
-                <svg class="pr-roll sk-line" id="prRollBottom" viewBox="0 0 440 28" preserveAspectRatio="none">
-                    <path vector-effect="non-scaling-stroke" d="M14 4 H426 C434 4 434 24 426 24 H14 C6 24 6 4 14 4 Z M14 4 C20 5 20 23 14 24 M426 4 C420 5 420 23 426 24 M320 18 C350 16 380 19 410 17"/>
-                </svg>
+                <svg class="pr-roll sk-line" id="prRollBottom" viewBox="0 0 460 40"><path vector-effect="non-scaling-stroke" d="M30 8 H430 C438 8 438 32 430 32 H30 C22 32 22 8 30 8 Z M30 8 C37 10 37 30 30 32 M30 14 C34 15 34 25 30 26 M430 8 C423 10 423 30 430 32 M430 14 C426 15 426 25 430 26 M24 20 H17 M436 20 H443 M70 26 C130 24 200 27 260 25 M290 14 C330 13 370 15 405 14"/><circle vector-effect="non-scaling-stroke" cx="11" cy="20" r="6.5"/><circle vector-effect="non-scaling-stroke" cx="449" cy="20" r="6.5"/><circle vector-effect="non-scaling-stroke" cx="11" cy="20" r="2"/><circle vector-effect="non-scaling-stroke" cx="449" cy="20" r="2"/></svg>
             </div>
             <div class="sk sk-btn"><svg class='sk-frame' viewBox='0 0 100 100' preserveAspectRatio='none'><path vector-effect='non-scaling-stroke' d='M1.5 2.5 C30 0.8 70 3 98.6 1.4 C99.4 30 97.8 70 99 98.2 C70 99.6 30 97.6 1.2 99 C2.4 70 0.6 30 1.5 2.5'/></svg>
                 <button class="pray-btn" id="praySend" type="button">Send your prayer</button>
