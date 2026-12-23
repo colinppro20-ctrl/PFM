@@ -699,7 +699,11 @@
             var logo = pray.querySelector('.pray-logo'), logoWrap = $('prLogoWrap');
             var reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
             // Test des 2 dessins : ?oiseau=1 (défaut) ou ?oiseau=2
-            var birdNum = new URLSearchParams(location.search).get('oiseau') === '2' ? '2' : '1';
+            // Le choix est retenu pendant la visite (sessionStorage) pour suivre de page en page
+            var birdParam = new URLSearchParams(location.search).get('oiseau');
+            if (birdParam === '1' || birdParam === '2') { try { sessionStorage.setItem('pfmOiseau', birdParam); } catch (e) {} }
+            var birdSaved = null; try { birdSaved = sessionStorage.getItem('pfmOiseau'); } catch (e) {}
+            var birdNum = (birdParam || birdSaved) === '2' ? '2' : '1';
             bird.querySelector('.alive').src = 'images/pray/oiseau' + birdNum + '.png';
             bird.querySelector('.dead').src = 'images/pray/oiseau' + birdNum + '-dead.png';
             var run = 0, boil = null, flap = null, typer = null;
