@@ -753,8 +753,9 @@
         #prPackage img { width: 100%; height: 100%; object-fit: contain; display: block; animation: prWobble 1.6s ease-in-out infinite; }
         @keyframes prWobble { 0%, 100% { transform: rotate(-3deg); } 50% { transform: rotate(3deg); } }
         #prBird { position: absolute; left: -55px; top: -95px; width: 110px; height: 89px; }
-        #prBird img { position: absolute; inset: 0; width: 100%; height: 100%; display: block; transition: transform .13s ease-in-out; }
-        #prBird.down img { transform: translateY(-5px) rotate(-4deg); }
+        #prBird img { position: absolute; inset: 0; width: 100%; height: 100%; display: block; }
+        /* Oiseau 1 : images plus hautes (marge pour l'aile levée), le bas reste au même endroit */
+        #prBird.b1 { top: -108px; height: 102px; }
         .pr-scrap { left: -9px; top: -7px; width: 18px; height: 14px; }
         .pr-status, .pr-hint { position: absolute; left: 0; right: 0; top: calc(55% + 70px); text-align: center;
             font: 400 11px/1.4 'Courier New', monospace; letter-spacing: 0.3em; text-transform: uppercase; padding: 0 20px; }
@@ -1306,6 +1307,11 @@
             var birdNum = (birdParam || birdSaved) === '2' ? '2' : '1';
             bird.querySelector('.alive').src = 'images/pray/oiseau' + birdNum + '.png';
             bird.querySelector('.dead').src = 'images/pray/oiseau' + birdNum + '-dead.png';
+            if (birdNum === '1') bird.classList.add('b1');
+            // Battement d'ailes : 3 dessins joués dans l'ordre 1, 2, 3, 2
+            var birdFrames = ['', '-b', '-c', '-b'].map(function (s) { return 'images/pray/oiseau' + birdNum + s + '.png'; });
+            birdFrames.forEach(function (src) { new Image().src = src; }); // préchargement
+            var birdAlive = bird.querySelector('.alive'), flapStep = 0;
             var run = 0, boil = null, flap = null, typer = null;
 
             function anim(el, kf, o) {
@@ -1316,8 +1322,8 @@
             function wait(ms) { return new Promise(function (r) { setTimeout(r, ms); }); }
             function startBoil() { if (reduce || boil) return; var n = 1; boil = setInterval(function () { n = n % 3 + 1; turb.setAttribute('seed', n); }, 140); }
             function stopBoil() { clearInterval(boil); boil = null; }
-            function startFlap() { stopFlap(); flap = setInterval(function () { bird.classList.toggle('down'); }, 130); }
-            function stopFlap() { clearInterval(flap); flap = null; bird.classList.remove('down'); }
+            function startFlap() { stopFlap(); flap = setInterval(function () { flapStep = (flapStep + 1) % birdFrames.length; birdAlive.src = birdFrames[flapStep]; }, 110); }
+            function stopFlap() { clearInterval(flap); flap = null; flapStep = 0; birdAlive.src = birdFrames[0]; }
             function face(dir) { bird.style.transform = dir < 0 ? 'scaleX(-1)' : 'none'; }
             function cancelAll() {
                 [paper, rollBottom, write, rolled, pkg, birdMove, reveal, bird, logo, logoWrap].forEach(function (el) {
