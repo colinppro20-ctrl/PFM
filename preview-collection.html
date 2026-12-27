@@ -752,10 +752,9 @@
             cursor: pointer; pointer-events: auto; }
         #prPackage img { width: 100%; height: 100%; object-fit: contain; display: block; animation: prWobble 1.6s ease-in-out infinite; }
         @keyframes prWobble { 0%, 100% { transform: rotate(-3deg); } 50% { transform: rotate(3deg); } }
-        #prBird { position: absolute; left: -55px; top: -95px; width: 110px; height: 89px; }
+        /* Images de l'oiseau avec une marge en haut pour l'aile levée */
+        #prBird { position: absolute; left: -55px; top: -108px; width: 110px; height: 102px; }
         #prBird img { position: absolute; inset: 0; width: 100%; height: 100%; display: block; }
-        /* Oiseau 1 : images plus hautes (marge pour l'aile levée), le bas reste au même endroit */
-        #prBird.b1 { top: -108px; height: 102px; }
         .pr-scrap { left: -9px; top: -7px; width: 18px; height: 14px; }
         .pr-status, .pr-hint { position: absolute; left: 0; right: 0; top: calc(55% + 70px); text-align: center;
             font: 400 11px/1.4 'Courier New', monospace; letter-spacing: 0.3em; text-transform: uppercase; padding: 0 20px; }
@@ -1299,17 +1298,8 @@
             var reveal = $('prReveal'), slip = $('praySlip'), result = $('prayResult');
             var logo = pray.querySelector('.pray-logo'), logoWrap = $('prLogoWrap');
             var reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-            // Test des 2 dessins : ?oiseau=1 (défaut) ou ?oiseau=2
-            // Le choix est retenu pendant la visite (sessionStorage) pour suivre de page en page
-            var birdParam = new URLSearchParams(location.search).get('oiseau');
-            if (birdParam === '1' || birdParam === '2') { try { sessionStorage.setItem('pfmOiseau', birdParam); } catch (e) {} }
-            var birdSaved = null; try { birdSaved = sessionStorage.getItem('pfmOiseau'); } catch (e) {}
-            var birdNum = (birdParam || birdSaved) === '2' ? '2' : '1';
-            bird.querySelector('.alive').src = 'images/pray/oiseau' + birdNum + '.png';
-            bird.querySelector('.dead').src = 'images/pray/oiseau' + birdNum + '-dead.png';
-            if (birdNum === '1') bird.classList.add('b1');
             // Battement d'ailes : 3 dessins joués dans l'ordre 1, 2, 3, 2
-            var birdFrames = ['', '-b', '-c', '-b'].map(function (s) { return 'images/pray/oiseau' + birdNum + s + '.png'; });
+            var birdFrames = ['', '-b', '-c', '-b'].map(function (s) { return 'images/pray/oiseau1' + s + '.png'; });
             birdFrames.forEach(function (src) { new Image().src = src; }); // préchargement
             var birdAlive = bird.querySelector('.alive'), flapStep = 0;
             var run = 0, boil = null, flap = null, typer = null;
