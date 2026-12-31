@@ -73,6 +73,13 @@ Toujours tester localement (panier + checkout) avant de commit/push.
   ; `_routes.json` limite l'exécution des fonctions à ces chemins + `/api/*` (quota gratuit).
   Lien Privacy Policy → `privacy-policy.html` (page du site, pas la page Shopify au thème Horizon).
   Si on ajoute un prestataire ou une nouvelle collecte (ex. analytics), mettre à jour privacy-policy.html.
+- **Commentaires** (branche `test-collection`, pas encore en production) : preview-product.html et preview-tote.html, bloc JS identique
+  dans les 2 pages (produit = `data-product` sur la section, liste autorisée `PRODUCTS` dans la fonction).
+  `functions/api/comments.js` (lire, publier), `functions/api/like.js` (pouce), `functions/api/admin.js` + `admin.html` (supprimer),
+  `functions/_utils.js` (outils communs), `functions/schema.sql` (tables, à exécuter dans chaque base D1).
+  Réglages Cloudflare > pfm > Settings, à faire pour Preview ET Production (bases séparées) : liaison D1 `DB`,
+  `TURNSTILE_SITE_KEY` (publique), secrets `TURNSTILE_SECRET_KEY` et `ADMIN_PASSWORD` (12 caractères minimum). Redéployer après modif.
+  Test local : `npx wrangler pages dev . --d1 DB=local-test` avec les clés de test Turnstile en `-b`.
 - **Timer de drop** (product.html, tote.html): bouton "Add to Cart" caché jusqu'au
   5 août 2026 19:00 Paris (`2026-08-05T19:00:00+02:00`). Bypass test: `?preview=angers`.
 - **Musique**: bouton son sur toutes les pages, état "coupé" en `sessionStorage['pfmMusicStopped']`.

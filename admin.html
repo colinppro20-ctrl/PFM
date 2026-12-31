@@ -1,0 +1,134 @@
+<!DOCTYPE html>
+<html lang="fr">
+
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="robots" content="noindex, nofollow" />
+    <title>PRAY FOR ME - ADMIN</title>
+    <link rel="icon" type="image/x-icon" href="logos/favicon.ico" />
+    <style>
+        *, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+        [hidden] { display: none !important; }
+        body { background: #fff; color: #000; font: 400 13px/1.6 Arial, Helvetica, sans-serif; -webkit-font-smoothing: antialiased; }
+        main { max-width: 760px; margin: 0 auto; padding: 40px 20px 80px; }
+        header { display: flex; justify-content: space-between; align-items: baseline; border-bottom: 1px solid #000; padding-bottom: 16px; }
+        h1 { font-size: 13px; text-transform: uppercase; letter-spacing: 0.2em; }
+        button { background: none; border: 0; border-radius: 0; color: #000; cursor: pointer; padding: 12px 0; min-height: 44px;
+            font: 700 11px/1 Arial, sans-serif; text-transform: uppercase; letter-spacing: 0.12em; }
+        button:hover { text-decoration: underline; }
+        button:disabled { opacity: 0.4; cursor: default; }
+        form { display: flex; flex-direction: column; gap: 12px; max-width: 360px; margin: 40px auto; }
+        label { font-weight: 700; font-size: 11px; text-transform: uppercase; letter-spacing: 0.12em; }
+        input { width: 100%; border: 1px solid #000; border-radius: 0; background: #fff; color: #000; padding: 14px; font: 400 16px/1.4 Arial, sans-serif; }
+        .solid { background: #000; color: #fff; padding: 16px 24px; }
+        #message { min-height: 24px; margin: 16px 0; font-weight: 700; }
+        .item { border-bottom: 1px solid #000; padding: 18px 0 6px; }
+        .meta { font: 400 11px/1.6 'Courier New', monospace; }
+        .name { font-weight: 700; margin-top: 6px; overflow-wrap: anywhere; }
+        .text { white-space: pre-wrap; overflow-wrap: anywhere; }
+        .delete { color: #ff0000; margin-right: 24px; }
+    </style>
+</head>
+
+<body>
+    <main>
+        <header>
+            <h1>Commentaires</h1>
+            <button type="button" id="logout" hidden>Déconnexion</button>
+        </header>
+        <p id="message" role="status"></p>
+        <form id="login" hidden>
+            <label for="password">Mot de passe</label>
+            <input type="password" id="password" autocomplete="current-password" required />
+            <button type="submit" class="solid">Entrer</button>
+        </form>
+        <div id="list"></div>
+        <button type="button" id="more" hidden>Voir plus</button>
+    </main>
+    <script>
+        (function () {
+            var $ = function (id) { return document.getElementById(id); };
+            var PRODUCTS = { beanie: 'Bonnet', tote: 'Tote bag' };
+            var ERRORS = {
+                login: '', password: 'Mot de passe incorrect.', too_many: 'Trop d\'essais. Réessaie dans une heure.',
+                not_configured: 'La page n\'est pas encore configurée dans Cloudflare.'
+            };
+            var last = null;
+
+            function say(error) { $('message').textContent = error in ERRORS ? ERRORS[error] : 'Un problème est survenu. Réessaie.'; }
+            function showLogin() {
+                $('login').hidden = false; $('logout').hidden = true; $('more').hidden = true; $('list').textContent = '';
+            }
+            function call(url, body) {
+                return fetch(url, body ? { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(body) } : {})
+                    .then(function (r) { return r.json(); })
+                    .catch(function () { return { ok: false }; })
+                    .then(function (d) {
+                        if (!d.ok) { if (d.error === 'login') showLogin(); say(d.error); }
+                        return d;
+                    });
+            }
+            function line(cls, text) {
+                var el = document.createElement('div');
+                el.className = cls;
+                el.textContent = text; // textContent : le texte d'un visiteur ne peut pas injecter de code
+                return el;
+            }
+            function item(c) {
+                var el = document.createElement('div'), del = document.createElement('button'), cancel = document.createElement('button');
+                el.className = 'item';
+                el.append(
+                    line('meta', (PRODUCTS[c.product] || c.product) + ' - ' + new Date(c.date).toLocaleString('fr-FR') + ' - ' + c.likes + ' like(s)' +
+                        (c.replyTo ? ' - réponse à ' + c.replyTo : '')),
+                    line('name', c.name), line('text', c.text), del, cancel
+                );
+                del.type = cancel.type = 'button';
+                del.className = 'delete';
+                cancel.textContent = 'Annuler';
+                var sure = false;
+                function reset() { sure = false; del.textContent = 'Supprimer'; cancel.hidden = true; del.disabled = false; }
+                reset();
+                cancel.onclick = reset;
+                del.onclick = function () {
+                    if (!sure) {
+                        sure = true;
+                        cancel.hidden = false;
+                        del.textContent = c.replies ? 'Confirmer (avec ' + c.replies + ' réponse(s))' : 'Confirmer la suppression';
+                        return;
+                    }
+                    del.disabled = true;
+                    call('/api/admin', { action: 'delete', id: c.id }).then(function (d) {
+                        if (d.ok) load(true); else reset();
+                    });
+                };
+                return el;
+            }
+            function load(fresh) {
+                return call('/api/admin' + (fresh || !last ? '' : '?before=' + last)).then(function (d) {
+                    if (!d.ok) return;
+                    if (fresh) $('list').textContent = '';
+                    $('login').hidden = true;
+                    $('logout').hidden = false;
+                    d.comments.forEach(function (c) { $('list').append(item(c)); last = c.id; });
+                    $('more').hidden = !d.more;
+                    $('message').textContent = $('list').children.length ? '' : 'Aucun commentaire.';
+                });
+            }
+            $('login').onsubmit = function (e) {
+                e.preventDefault();
+                call('/api/admin', { action: 'login', password: $('password').value }).then(function (d) {
+                    $('password').value = '';
+                    if (d.ok) load(true);
+                });
+            };
+            $('logout').onclick = function () {
+                call('/api/admin', { action: 'logout' }).then(function (d) { if (d.ok) { showLogin(); $('message').textContent = ''; } });
+            };
+            $('more').onclick = function () { load(false); };
+            load(true);
+        })();
+    </script>
+</body>
+
+</html>
